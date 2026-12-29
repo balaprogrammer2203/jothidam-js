@@ -44,7 +44,7 @@ export default React.memo(function PanchangGowriTable({ data, gowriTab, setGowri
 
       <div className="dp-gowri-tiles-grid">
         {(scheduleList || []).map((g) => {
-          const name = isTa ? (g.nameTa || g.name) : (g.key || g.name);
+          const name = isTa ? (g.nameTa || g.name) : (g.name || g.key);
           const nature = isTa ? (g.natureTa || g.nature) : (g.natureEn || g.nature);
           const desc = isTa ? (g.descTa || g.desc) : (g.descEn || g.desc);
 

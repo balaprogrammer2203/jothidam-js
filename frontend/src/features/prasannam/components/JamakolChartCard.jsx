@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import JamakolGowriStatusCard from './JamakolGowriStatusCard';
 import {
   JAMAKKOL_RASIS,
   JAMAKKOL_UI_STRINGS,
@@ -1032,6 +1033,9 @@ export default function JamakolChartCard({
           </button>
         </div>
       </div>
+
+      {/* Top of Jamakol Chart Card: Current Gowri Status Banner */}
+      <JamakolGowriStatusCard gowri={centerInfo?.gowri} lang={activeLang} />
 
       <div className="jamakol-chart-frame-card">
         <div className="jamakol-outer-chart-wrapper">

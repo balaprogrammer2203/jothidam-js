@@ -1139,34 +1139,34 @@ export const HORA_PLANETS_6LANG = [
 export const DAY_LORD_HORA_START_INDEX = [0, 3, 6, 2, 5, 1, 4];
 
 export const GOWRI_PANCHANGAM_DAY = [
-  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli'],
-  ['Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi'],
-  ['Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham'],
-  ['Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam'],
-  ['Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
-  ['Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
-  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham']
+  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham'],
+  ['Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi'],
+  ['Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham'],
+  ['Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham', 'Uthi', 'Amirtham', 'Rogam'],
+  ['Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Visham', 'Rogam', 'Labam'],
+  ['Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
+  ['Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam']
 ];
 
 export const GOWRI_PANCHANGAM_NIGHT = [
-  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham'],
-  ['Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
-  ['Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
-  ['Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham'],
-  ['Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam'],
-  ['Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi'],
-  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli']
+  ['Dhanam', 'Sobam', 'Pilli', 'Visham', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
+  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam'],
+  ['Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam'],
+  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham'],
+  ['Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi'],
+  ['Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham'],
+  ['Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam']
 ];
 
 export const GOWRI_METADATA = {
-  Uthi: { key: 'Uthi', ta: 'உத்தி', en: 'Uthi', hi: 'उत्थि', te: 'ఉత్తి', kn: 'ಉತ್ತಿ', ml: 'ഉത്തി', isAuspicious: false },
-  Amirtham: { key: 'Amirtham', ta: 'அமிர்தம்', en: 'Amirtham', hi: 'अमृत', te: 'అమృతం', kn: 'ಅಮೃತ', ml: 'അമൃതം', isAuspicious: true },
-  Rogam: { key: 'Rogam', ta: 'ரோகம்', en: 'Rogam', hi: 'रोग', te: 'రోగం', kn: 'ರೋಗ', ml: 'രോഗം', isAuspicious: false },
-  Labam: { key: 'Labam', ta: 'லாபம்', en: 'Labam', hi: 'लाभ', te: 'లాభం', kn: 'ಲಾಭ', ml: 'ലാഭം', isAuspicious: true },
-  Dhanam: { key: 'Dhanam', ta: 'தனம்', en: 'Dhanam', hi: 'धन', te: 'ధనం', kn: 'ಧನ', ml: 'ധനം', isAuspicious: true },
-  Visham: { key: 'Visham', ta: 'விஷம்', en: 'Visham', hi: 'विष', te: 'విషం', kn: 'ವಿಷ', ml: 'വിഷം', isAuspicious: false },
-  Sobam: { key: 'Sobam', ta: 'சோபம்', en: 'Sobam', hi: 'शुभ', te: 'శోభనం', kn: 'ಶೋಭನ', ml: 'ശോഭം', isAuspicious: true },
-  Pilli: { key: 'Pilli', ta: 'பில்லி', en: 'Pilli', hi: 'पिल्ली', te: 'పిల్లి', kn: 'ಪಿಲ್ಲಿ', ml: 'പില്ലി', isAuspicious: false }
+  Uthi: { key: 'Uthi', lord: 'sun', ta: 'உத்தி', en: 'Uthi', hi: 'उत्थि', te: 'ఉత్తి', kn: 'ಉತ್ತಿ', ml: 'ഉത്തി', isAuspicious: false },
+  Amirtham: { key: 'Amirtham', lord: 'moon', ta: 'அமிர்தம்', en: 'Amirdham', hi: 'अमृत', te: 'అమృతం', kn: 'ಅಮೃತ', ml: 'അമൃതം', isAuspicious: true },
+  Rogam: { key: 'Rogam', lord: 'mars', ta: 'ரோகம்', en: 'Rogam', hi: 'रोग', te: 'రోగం', kn: 'ರೋಗ', ml: 'രോഗം', isAuspicious: false },
+  Labam: { key: 'Labam', lord: 'mercury', ta: 'லாபம்', en: 'Laabam', hi: 'लाभ', te: 'లాభం', kn: 'ಲಾಭ', ml: 'ലാഭം', isAuspicious: true },
+  Dhanam: { key: 'Dhanam', lord: 'jupiter', ta: 'தனம்', en: 'Dhanam', hi: 'धन', te: 'ధనం', kn: 'ಧನ', ml: 'ധനം', isAuspicious: true },
+  Visham: { key: 'Visham', lord: 'rahu', ta: 'விஷம்', en: 'Visham', hi: 'विष', te: 'విషం', kn: 'ವಿಷ', ml: 'വിഷം', isAuspicious: false },
+  Sobam: { key: 'Sobam', lord: 'venus', ta: 'சுகம்', en: 'Sugam', hi: 'सुख', te: 'సుఖం', kn: 'ಸುಖ', ml: 'സുഖം', isAuspicious: true },
+  Pilli: { key: 'Pilli', lord: 'saturn', ta: 'சோரம்', en: 'Soram', hi: 'चोर', te: 'చోరం', kn: 'ಚೋರ', ml: 'ചോരം', isAuspicious: false }
 };
 
 /**
@@ -1317,10 +1317,14 @@ export function calculateGowri(querySec, sunriseSec, sunsetSec, dayOfWeek, activ
   const segmentIdx = Math.min(7, Math.max(0, Math.floor(elapsed / segmentDuration)));
   const gowriKey = isDay ? GOWRI_PANCHANGAM_DAY[dayOfWeek][segmentIdx] : GOWRI_PANCHANGAM_NIGHT[dayOfWeek][segmentIdx];
   const meta = GOWRI_METADATA[gowriKey] || GOWRI_METADATA.Dhanam;
+  const lord = meta.lord || 'jupiter';
+  const lordShort = getLocalizedPlanetCode(lord, activeLang);
 
   return {
     key: gowriKey,
     name: meta[activeLang] || meta.ta,
+    lord,
+    lordShort,
     isAuspicious: meta.isAuspicious,
     color: meta.isAuspicious ? '#22c55e' : (gowriKey === 'Uthi' ? '#f1f5f9' : '#ef4444')
   };
@@ -1604,7 +1608,7 @@ export function calculateJamakkolCenterInfo({
     karanam: { label: labels.karanam, value: karanamVal, karanaIndex, lord: karanaLord, lordShort: karanaLordShort },
     yogam: { label: labels.yogam, value: yogamVal, yogaIndex, lord: yogaLord, lordShort: yogaLordShort },
     horai: { label: labels.horai, value: hora.display, color: hora.color, mainLord: hora.mainLord, subLord: hora.subLord },
-    gowri: { label: labels.gowri, value: gowri.name, color: gowri.color, isAuspicious: gowri.isAuspicious, key: gowri.key },
+    gowri: { label: labels.gowri, value: gowri.name, color: gowri.color, isAuspicious: gowri.isAuspicious, key: gowri.key, lord: gowri.lord, lordShort: gowri.lordShort },
     sunrise: { icon: '🌅', value: sunriseStr, time12: formatSunTime12Hour(sunTimes?.sunrise?.formatted || sunriseStr, '06:00 AM') },
     sunset: { icon: '🌇', value: sunsetStr, time12: formatSunTime12Hour(sunTimes?.sunset?.formatted || sunsetStr, '06:11 PM') },
     location: { label: labels.idam, value: localizedCity, cityName: localizedCity, dms: locationDMS },
@@ -1669,7 +1673,22 @@ HORA_PLANETS_6LANG.forEach((hp) => {
   });
 });
 
-const GOWRI_LOOKUP = {};
+const GOWRI_LOOKUP = {
+  'உத்தி': 'Uthi',
+  'உதி': 'Uthi',
+  'amirtham': 'Amirtham',
+  'amirdham': 'Amirtham',
+  'labam': 'Labam',
+  'laabam': 'Labam',
+  'sobam': 'Sobam',
+  'sugam': 'Sobam',
+  'சோபம்': 'Sobam',
+  'சுகம்': 'Sobam',
+  'pilli': 'Pilli',
+  'soram': 'Pilli',
+  'பில்லி': 'Pilli',
+  'சோரம்': 'Pilli'
+};
 Object.keys(GOWRI_METADATA).forEach((k) => {
   GOWRI_LOOKUP[k.toLowerCase()] = k;
   const m = GOWRI_METADATA[k];
@@ -1824,6 +1843,8 @@ export function getLocalizedCenterInfo(centerInfo, activeLang = 'ta', fallbackDa
   const gowriMeta = GOWRI_METADATA[gowriKey] || GOWRI_METADATA.Dhanam;
   const gowriVal = gowriMeta[safeLang] || gowriMeta.ta;
   const isAuspicious = gowriMeta.isAuspicious;
+  const gowriLord = gowriMeta.lord || 'jupiter';
+  const gowriLordShort = getLocalizedPlanetCode(gowriLord, safeLang);
 
   // Labels
   const labels = {
@@ -1874,7 +1895,7 @@ export function getLocalizedCenterInfo(centerInfo, activeLang = 'ta', fallbackDa
     karanam: { label: labels.karanam, value: karanamVal, karanaIndex, lord: karanaLord, lordShort: karanaLordShort },
     yogam: { label: labels.yogam, value: yogamVal, yogaIndex, lord: yogaLord, lordShort: yogaLordShort },
     horai: { label: labels.horai, value: horaDisplay, color: '#ef4444', mainLord: mainLordKey, subLord: subLordKey },
-    gowri: { label: labels.gowri, value: gowriVal, color: isAuspicious ? '#22c55e' : (gowriKey === 'Uthi' ? '#f1f5f9' : '#ef4444'), isAuspicious, key: gowriKey },
+    gowri: { label: labels.gowri, value: gowriVal, color: isAuspicious ? '#22c55e' : (gowriKey === 'Uthi' ? '#f1f5f9' : '#ef4444'), isAuspicious, key: gowriKey, lord: gowriLord, lordShort: gowriLordShort },
     sunrise: { icon: '🌅', value: sunriseStr, time12: formatSunTime12Hour(centerInfo.sunrise?.time12 || sunriseStr, '06:00 AM') },
     sunset: { icon: '🌇', value: sunsetStr, time12: formatSunTime12Hour(centerInfo.sunset?.time12 || sunsetStr, '06:11 PM') },
     location: { label: labels.idam, value: localizedCity || centerInfo.location?.value || 'Chennai', cityName: localizedCity || 'Chennai', dms: locationDMS },

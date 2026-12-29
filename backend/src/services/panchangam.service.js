@@ -601,34 +601,34 @@ const HORA_PLANETS_ORDER = [
 const DAY_HORA_START_INDEX = [0, 3, 6, 2, 5, 1, 4];
 
 const GOWRI_PANCHANGAM_DAY = [
-  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli'],
-  ['Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi'],
-  ['Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham'],
-  ['Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam'],
-  ['Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
-  ['Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
-  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham']
+  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham'],
+  ['Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi'],
+  ['Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham'],
+  ['Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham', 'Uthi', 'Amirtham', 'Rogam'],
+  ['Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Visham', 'Rogam', 'Labam'],
+  ['Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
+  ['Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam']
 ];
 
 const GOWRI_PANCHANGAM_NIGHT = [
-  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham'],
-  ['Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam'],
-  ['Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
-  ['Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham'],
-  ['Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Rogam'],
-  ['Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli', 'Uthi'],
-  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Visham', 'Sobam', 'Pilli']
+  ['Dhanam', 'Sobam', 'Pilli', 'Visham', 'Uthi', 'Amirtham', 'Rogam', 'Labam'],
+  ['Sobam', 'Pilli', 'Uthi', 'Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam'],
+  ['Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam'],
+  ['Uthi', 'Amirtham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Visham'],
+  ['Amirtham', 'Visham', 'Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi'],
+  ['Rogam', 'Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham'],
+  ['Labam', 'Dhanam', 'Sobam', 'Pilli', 'Uthi', 'Visham', 'Amirtham', 'Rogam']
 ];
 
 const GOWRI_METADATA = {
   Uthi: { key: 'Uthi', ta: 'உத்தி', en: 'Uthi', hi: 'उत्थि', te: 'ఉత్తి', kn: 'ಉತ್ತಿ', ml: 'ഉത്തി', isAuspicious: false, natureTa: 'மத்திமம்', natureEn: 'Moderate', descTa: 'பயனற்றது, மத்திம பலன்', descEn: 'Idle, moderate outcomes' },
-  Amirtham: { key: 'Amirtham', ta: 'அமிர்தம்', en: 'Amirtham', hi: 'अमृत', te: 'అమృతం', kn: 'ಅಮೃತ', ml: 'അമൃതം', isAuspicious: true, natureTa: 'அதி சுபம்', natureEn: 'Highly Auspicious', descTa: 'அனைத்து சுப காரியங்களுக்கும் மிகச் சிறந்தது', descEn: 'Highly favorable for all auspicious beginnings' },
+  Amirtham: { key: 'Amirtham', ta: 'அமிர்தம்', en: 'Amirdham', hi: 'अमृत', te: 'అమృతం', kn: 'ಅಮೃತ', ml: 'അമൃതം', isAuspicious: true, natureTa: 'அதி சுபம்', natureEn: 'Highly Auspicious', descTa: 'அனைத்து சுப காரியங்களுக்கும் மிகச் சிறந்தது', descEn: 'Highly favorable for all auspicious beginnings' },
   Rogam: { key: 'Rogam', ta: 'ரோகம்', en: 'Rogam', hi: 'रोग', te: 'రోగం', kn: 'ರೋಗ', ml: 'രോഗം', isAuspicious: false, natureTa: 'அசுபம்', natureEn: 'Inauspicious', descTa: 'நோயுண்டாகும், விரயம் ஏற்படும், தவிர்க்கவும்', descEn: 'Risk of illness or loss, best avoided' },
-  Labam: { key: 'Labam', ta: 'லாபம்', en: 'Labam', hi: 'लाभ', te: 'లాభం', kn: 'ಲಾಭ', ml: 'ലാഭം', isAuspicious: true, natureTa: 'சுபம்', natureEn: 'Auspicious', descTa: 'லாபகரமானது, புதிய தொடக்கங்களுக்கு நல்லது', descEn: 'Profitable, excellent for new ventures' },
+  Labam: { key: 'Labam', ta: 'லாபம்', en: 'Laabam', hi: 'लाभ', te: 'లాభం', kn: 'ಲಾಭ', ml: 'ലാഭം', isAuspicious: true, natureTa: 'சுபம்', natureEn: 'Auspicious', descTa: 'லாபகரமானது, புதிய தொடக்கங்களுக்கு நல்லது', descEn: 'Profitable, excellent for new ventures' },
   Dhanam: { key: 'Dhanam', ta: 'தனம்', en: 'Dhanam', hi: 'धन', te: 'ధనం', kn: 'ಧನ', ml: 'ധനം', isAuspicious: true, natureTa: 'சுபம்', natureEn: 'Auspicious', descTa: 'பண வரவு, தன சேர்க்கைக்கு சிறந்தது', descEn: 'Wealth gain and financial prosperity' },
   Visham: { key: 'Visham', ta: 'விஷம்', en: 'Visham', hi: 'विष', te: 'విషం', kn: 'ವಿಷ', ml: 'വിಷം', isAuspicious: false, natureTa: 'அசுபம்', natureEn: 'Inauspicious', descTa: 'கவலை, நஷ்டம், புதிய காரியங்களைத் தவிர்க்கவும்', descEn: 'Anxiety and setbacks, strictly avoid' },
-  Sobam: { key: 'Sobam', ta: 'சோபம்', en: 'Sobam', hi: 'शुभ', te: 'శోభనం', kn: 'ಶೋಭನ', ml: 'ശോഭം', isAuspicious: true, natureTa: 'சுபம்', natureEn: 'Auspicious', descTa: 'மங்களமானது, திருமண காரியங்களுக்கு உகந்தது', descEn: 'Splendid and harmonious, ideal for ceremonies' },
-  Pilli: { key: 'Pilli', ta: 'பில்லி', en: 'Pilli', hi: 'पिल्ली', te: 'పిల్లి', kn: 'ಪಿಲ್ಲಿ', ml: 'പില്ലി', isAuspicious: false, natureTa: 'அசுபம்', natureEn: 'Inauspicious', descTa: 'தடைகள், சங்கடங்கள் ஏற்படும், தவிர்க்கவும்', descEn: 'Obstacles and delays, avoid important tasks' }
+  Sobam: { key: 'Sobam', ta: 'சுகம்', en: 'Sugam', hi: 'सुख', te: 'సుఖం', kn: 'ಸುಖ', ml: 'സുഖം', isAuspicious: true, natureTa: 'சுபம்', natureEn: 'Auspicious', descTa: 'மங்களமானது, திருமண காரியங்களுக்கு உகந்தது', descEn: 'Splendid and harmonious, ideal for ceremonies' },
+  Pilli: { key: 'Pilli', ta: 'சோரம்', en: 'Soram', hi: 'चोर', te: 'చోరం', kn: 'ಚೋರ', ml: 'ചോരം', isAuspicious: false, natureTa: 'அசுபம்', natureEn: 'Inauspicious', descTa: 'தடைகள், சங்கடங்கள் ஏற்படும், தவிர்க்கவும்', descEn: 'Obstacles and delays, avoid important tasks' }
 };
 
 const CHANDRASHTAMA_STARS = {
