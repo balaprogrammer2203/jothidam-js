@@ -18,6 +18,7 @@ const PlanetsPage = lazy(() => import('../features/zodiac-planets/pages/PlanetsP
 const PlanetDignitiesPage = lazy(() => import('../features/zodiac-planets/pages/PlanetDignitiesPage'));
 const KalachakramPage = lazy(() => import('../features/zodiac-planets/pages/KalachakramPage'));
 const PushkaraNavamsamPage = lazy(() => import('../features/zodiac-planets/pages/PushkaraNavamsamPage'));
+const TharaPalanPage = lazy(() => import('../features/zodiac-planets/pages/TharaPalanPage'));
 const DailyPanchangamPage = lazy(() => import('../features/panchangam/pages/DailyPanchangamPage'));
 const TithisPage = lazy(() => import('../features/panchangam/pages/TithisPage'));
 const YogasPage = lazy(() => import('../features/panchangam/pages/YogasPage'));
@@ -78,6 +79,14 @@ export default function AppRoutes() {
           <Route path="/pushkara-navamsam" element={<Navigate to={ROUTES.ZODIAC.PUSHKARA_NAVAMSA} replace />} />
           <Route path="/pushkara-navamsa" element={<Navigate to={ROUTES.ZODIAC.PUSHKARA_NAVAMSA} replace />} />
           <Route path="/pushkara-navamsa-padam-list" element={<Navigate to={ROUTES.ZODIAC.PUSHKARA_NAVAMSA} replace />} />
+
+          {/* 3b. 27 Nakshatra Thara Palan (Navatara Chakra) */}
+          <Route path={ROUTES.ZODIAC.THARA_PALAN} element={<TharaPalanPage />} />
+          <Route path="/thara-palan" element={<TharaPalanPage />} />
+          <Route path="/zodiac/thara-palan" element={<TharaPalanPage />} />
+          <Route path="/thara-palan-list" element={<Navigate to={ROUTES.ZODIAC.THARA_PALAN} replace />} />
+          <Route path="/tara-balam" element={<Navigate to={ROUTES.ZODIAC.THARA_PALAN} replace />} />
+          <Route path="/navatara" element={<Navigate to={ROUTES.ZODIAC.THARA_PALAN} replace />} />
 
           {/* =========================================================================
               4. KRISHNAMURTI PADDHATI (KP) ASTROLOGY

@@ -3,6 +3,7 @@ import { API_ENDPOINTS } from '../config/api.config';
 import { RASIS_6LANG, NAKSHATRAS_6LANG, PLANETS_6LANG } from '../utils/astrologyLocalization';
 import { PLANET_RASI_DIGNITIES_DATA, TATKALIKA_RULES_DATA } from '../features/zodiac-planets/data/planetDignityData';
 import { PUSHKARA_NAVAMSA_DATA, PUSHKARA_NAKSHATRA_SUMMARY, NON_PUSHKARA_NAKSHATRAS_NOTE } from '../features/zodiac-planets/data/pushkaraNavamsaData';
+import { THARA_PALAN_27_MASTER, NAVATARA_DEFINITIONS, CYCLE_DEFINITIONS } from '../features/zodiac-planets/data/tharaPalanData';
 
 // Robust local fallback datasets in case backend server is unreachable
 export const FALLBACK_RASIS = [
@@ -640,6 +641,26 @@ export const masterDataService = {
       data: PUSHKARA_NAVAMSA_DATA,
       nakshatraSummary: PUSHKARA_NAKSHATRA_SUMMARY,
       note: NON_PUSHKARA_NAKSHATRAS_NOTE
+    };
+  },
+
+  async getTharaPalan(params = {}) {
+    try {
+      const res = await apiClient.get(API_ENDPOINTS.MASTER_THARA_PALAN, { params });
+      if (res.data?.data && res.data.data.length > 0) {
+        return {
+          data: res.data.data,
+          navataraDefs: res.data.navataraDefs || NAVATARA_DEFINITIONS,
+          cycleDefs: res.data.cycleDefs || CYCLE_DEFINITIONS
+        };
+      }
+    } catch {
+      // ignore
+    }
+    return {
+      data: THARA_PALAN_27_MASTER,
+      navataraDefs: NAVATARA_DEFINITIONS,
+      cycleDefs: CYCLE_DEFINITIONS
     };
   }
 };

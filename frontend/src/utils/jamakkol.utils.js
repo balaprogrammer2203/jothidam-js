@@ -70,14 +70,124 @@ export const DAY_LORD_CYCLE_INDEX = {
 };
 
 export const DAY_LORD_MAP = [
-  { day: 0, dayEn: 'Sunday', dayTa: 'ஞாயிறு', planet: 'Sun', jamaIdx: 0 },
-  { day: 1, dayEn: 'Monday', dayTa: 'திங்கள்', planet: 'Moon', jamaIdx: 2 },
-  { day: 2, dayEn: 'Tuesday', dayTa: 'செவ்வாய்', planet: 'Mars', jamaIdx: 7 },
-  { day: 3, dayEn: 'Wednesday', dayTa: 'புதன்', planet: 'Mercury', jamaIdx: 5 },
-  { day: 4, dayEn: 'Thursday', dayTa: 'வியாழன்', planet: 'Jupiter', jamaIdx: 6 },
-  { day: 5, dayEn: 'Friday', dayTa: 'வெள்ளி', planet: 'Venus', jamaIdx: 4 },
-  { day: 6, dayEn: 'Saturday', dayTa: 'சனி', planet: 'Saturn', jamaIdx: 3 }
+  { day: 0, dayEn: 'Sunday', dayTa: 'ஞாயிறு கிழமை', dayHi: 'रविवार', dayTe: 'ఆదివారం', dayKn: 'ಭಾನುವಾರ', dayMl: 'ഞായറാഴ്ച', planet: 'Sun', jamaIdx: 0 },
+  { day: 1, dayEn: 'Monday', dayTa: 'திங்கள் கிழமை', dayHi: 'सोमवार', dayTe: 'సోమవారం', dayKn: 'ಸೋಮವಾರ', dayMl: 'തിങ്കളാഴ്ച', planet: 'Moon', jamaIdx: 2 },
+  { day: 2, dayEn: 'Tuesday', dayTa: 'செவ்வாய் கிழமை', dayHi: 'मंगलवार', dayTe: 'మంగళవారం', dayKn: 'ಮಂಗಳವಾರ', dayMl: 'ചൊവ്വാഴ്ച', planet: 'Mars', jamaIdx: 7 },
+  { day: 3, dayEn: 'Wednesday', dayTa: 'புதன் கிழமை', dayHi: 'बुधवार', dayTe: 'బుధవారం', dayKn: 'ಬುಧವಾರ', dayMl: 'ബുധനാഴ്ച', planet: 'Mercury', jamaIdx: 5 },
+  { day: 4, dayEn: 'Thursday', dayTa: 'வியாழன் கிழமை', dayHi: 'गुरुवार', dayTe: 'గురువారం', dayKn: 'ಗುರುವಾರ', dayMl: 'വ്യാഴാഴ്ച', planet: 'Jupiter', jamaIdx: 6 },
+  { day: 5, dayEn: 'Friday', dayTa: 'வெள்ளி கிழமை', dayHi: 'शुक्रवार', dayTe: 'శుక్రవారం', dayKn: 'ಶುಕ್ರವಾರ', dayMl: 'വെള്ളിയാഴ്ച', planet: 'Venus', jamaIdx: 4 },
+  { day: 6, dayEn: 'Saturday', dayTa: 'சனி கிழமை', dayHi: 'शनिवार', dayTe: 'శనివారం', dayKn: 'ಶನಿವಾರ', dayMl: 'ശനിയാഴ്ച', planet: 'Saturn', jamaIdx: 3 }
 ];
+
+export const JAMAM_WORD_6LANG = {
+  en: 'Jamam',
+  ta: 'ஜாமம்',
+  hi: 'जामम',
+  te: 'జామం',
+  kn: 'ಜಾಮಂ',
+  ml: 'ജാമം'
+};
+
+export const SUN_VEEDHI_6LANG = {
+  mesha: {
+    en: 'Mesha Veedhi',
+    ta: 'மேஷ வீதி',
+    hi: 'मेष वीथी',
+    te: 'మేష వీధి',
+    kn: 'ಮೇಷ ವೀಥಿ',
+    ml: 'മേടം വീഥി'
+  },
+  rishaba: {
+    en: 'Rishaba Veedhi',
+    ta: 'ரிஷப வீதி',
+    hi: 'वृषभ वीथी',
+    te: 'వృషభ వీధి',
+    kn: 'ವೃಷಭ ವೀಥಿ',
+    ml: 'ഇടവം വീഥി'
+  },
+  mithuna: {
+    en: 'Mithuna Veedhi',
+    ta: 'மிதுன வீதி',
+    hi: 'मिथुन वीथी',
+    te: 'మిథున వీధి',
+    kn: 'ಮಿಥುನ ವೀಥಿ',
+    ml: 'മിഥുനം വീഥി'
+  }
+};
+
+export const JAMAM_BANNER_LABELS_6LANG = {
+  dayLordLabel: {
+    en: 'Day Lord',
+    ta: 'கிழமை அதிபதி',
+    hi: 'वार स्वामी',
+    te: 'వారాధిపతి',
+    kn: 'ವಾರಾಧಿಪತಿ',
+    ml: 'വാരാധിപൻ'
+  },
+  jamamLordLabel: {
+    en: 'Jamam Lord',
+    ta: 'ஜாம அதிபதி',
+    hi: 'जाम स्वामी',
+    te: 'జామాధిపతి',
+    kn: 'ಜಾಮಾಧಿಪತಿ',
+    ml: 'ജാമാധിപൻ'
+  },
+  sunVeedhiLabel: {
+    en: "Sun's Veedhi",
+    ta: 'சூரிய வீதி',
+    hi: 'सूर्य वीथी',
+    te: 'సూర్య వీధి',
+    kn: 'ಸೂರ್ಯ ವೀಥಿ',
+    ml: 'സൂര്യ വീഥി'
+  }
+};
+
+export function getLocalizedJamamBannerLabel(key, lang = 'ta') {
+  const safeLang = (lang || 'ta').split('-')[0].toLowerCase();
+  const entry = JAMAM_BANNER_LABELS_6LANG[key];
+  if (!entry) return key;
+  return entry[safeLang] || entry.en || entry.ta;
+}
+
+export function getLocalizedSunVeedhiName(veedhiName, lang = 'ta') {
+  const safeLang = (lang || 'ta').split('-')[0].toLowerCase();
+  const clean = String(veedhiName || '').toLowerCase();
+  let key = 'rishaba';
+  if (clean.includes('mesha') || clean.includes('மேஷ')) key = 'mesha';
+  else if (clean.includes('mithuna') || clean.includes('மிதுன')) key = 'mithuna';
+  const entry = SUN_VEEDHI_6LANG[key];
+  return entry[safeLang] || entry.en || entry.ta;
+}
+
+export function getLocalizedJamamBannerTitle(jamam = {}, lang = 'ta') {
+  const safeLang = (lang || 'ta').split('-')[0].toLowerCase();
+  const dayKeyMap = {
+    en: 'dayEn',
+    ta: 'dayTa',
+    hi: 'dayHi',
+    te: 'dayTe',
+    kn: 'dayKn',
+    ml: 'dayMl'
+  };
+
+  let dayEntry = null;
+  if (typeof jamam.effectiveDayOfWeek === 'number' && DAY_LORD_MAP[jamam.effectiveDayOfWeek]) {
+    dayEntry = DAY_LORD_MAP[jamam.effectiveDayOfWeek];
+  } else if (jamam.dayLord) {
+    const cleanLord = String(jamam.dayLord).trim().toLowerCase();
+    dayEntry = DAY_LORD_MAP.find((d) => d.planet.toLowerCase() === cleanLord) || null;
+  }
+
+  const num = jamam.number ?? 1;
+  if (dayEntry) {
+    const prop = dayKeyMap[safeLang] || 'dayEn';
+    const weekday = dayEntry[prop] || dayEntry.dayEn;
+    const jamamWord = JAMAM_WORD_6LANG[safeLang] || JAMAM_WORD_6LANG.en;
+    return `${weekday} ${jamamWord} #${num}`;
+  }
+
+  return safeLang === 'ta' ? (jamam.titleTa || `ஜாமம் #${num}`) : (jamam.titleEn || `Jamam #${num}`);
+}
 
 export function parseTimeToSeconds(timeStr) {
   if (!timeStr) return 21600;
@@ -2692,17 +2802,27 @@ export function calculateJamakkolKeyNotes(input, lang = 'ta') {
     return `${p.displayName} (${Math.round(p.totalLongitude)}°)`;
   }
 
+  function formatStandingPlanetsList(planets) {
+    if (!planets || planets.length === 0) return noneText;
+    const gochara = planets.filter(p => !p.isJama);
+    const jama = planets.filter(p => p.isJama);
+    return [...gochara, ...jama].map(p => p.displayName).join(', ');
+  }
+
   return {
+    udhayamStandingPlanets: formatStandingPlanetsList(udStanding),
     udhayamStandingAspects: udStandingPairs.length > 0 ? udStandingPairs.join(', ') : noneText,
     udhayamAspectingPlanets: udAspecting.length > 0 ? udAspecting.map(p => p.displayName).join(', ') : noneText,
     arudamFromUdhayam: arFromUd,
     udhayamFromArudam: udFromAr,
+    aarudamStandingPlanets: formatStandingPlanetsList(arStanding),
     aarudamStandingAspects: arStandingPairs.length > 0 ? arStandingPairs.join(', ') : noneText,
     aarudamAspectingPlanets: arAspecting.length > 0 ? arAspecting.map(p => p.displayName).join(', ') : noneText,
     udhayamNextTouch: nextUd ? `${nextUd.displayName} (${Math.round(nextUd.totalLongitude)}°)` : noneText,
     udhayamApproachingPlanet: formatApproachPlanet(approachUd),
     aarudamNextTouch: nextAr ? `${nextAr.displayName} (${Math.round(nextAr.totalLongitude)}°)` : noneText,
     aarudamApproachingPlanet: formatApproachPlanet(approachAr),
+    kavippuStandingPlanets: formatStandingPlanetsList(kvStanding),
     kavippuAspectingPlanets: kvAspecting.length > 0 ? kvAspecting.map(p => p.displayName).join(', ') : noneText,
     kavippuStandingAspects: kvStandingPairs.length > 0 ? kvStandingPairs.join(', ') : noneText,
     kavippuNextTouchPlanet: nextKv ? nextKv.displayName : noneText,
@@ -2980,21 +3100,29 @@ export function computeLocalJamakkol({
       displayDateStr: `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`,
       displayDateTimeStr: `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year} · ${formattedTimeWithSec}`
     },
-    jamam: {
-      number: jamamNum,
-      isDayTime: outerJamaResult.isDay,
-      periodName: outerJamaResult.isDay ? 'Day Jamam' : 'Night Jamam',
-      periodNameTa: outerJamaResult.isDay ? 'பகல் ஜாமம்' : 'இரவு ஜாமம்',
-      titleEn: `${outerJamaResult.dayLord.nameEn} Jamam # ${jamamNum}`,
-      titleTa: `${outerJamaResult.dayLord.nameTa}க்கிழமை ஜாமம் #${jamamNum}`,
-      dayLord: outerJamaResult.dayLord.nameEn,
-      dayLordTa: outerJamaResult.dayLord.nameTa,
-      activeJamamLord: activeLord.nameEn,
-      activeJamamLordTa: activeLord.nameTa,
-      startTime: outerJamaResult.startTimeFormatted,
-      endTime: outerJamaResult.endTimeFormatted,
-      durationMinutes: 90
-    },
+    jamam: (() => {
+      const effectiveDayInfo = DAY_LORD_MAP[outerJamaResult.effectiveDayOfWeek] || DAY_LORD_MAP[6];
+      return {
+        number: jamamNum,
+        effectiveDayOfWeek: outerJamaResult.effectiveDayOfWeek,
+        isDayTime: outerJamaResult.isDay,
+        periodName: outerJamaResult.isDay ? 'Day Jamam' : 'Night Jamam',
+        periodNameTa: outerJamaResult.isDay ? 'பகல் ஜாமம்' : 'இரவு ஜாமம்',
+        titleEn: `${effectiveDayInfo.dayEn} Jamam #${jamamNum}`,
+        titleTa: `${effectiveDayInfo.dayTa} ஜாமம் #${jamamNum}`,
+        titleHi: `${effectiveDayInfo.dayHi} ${JAMAM_WORD_6LANG.hi} #${jamamNum}`,
+        titleTe: `${effectiveDayInfo.dayTe} ${JAMAM_WORD_6LANG.te} #${jamamNum}`,
+        titleKn: `${effectiveDayInfo.dayKn} ${JAMAM_WORD_6LANG.kn} #${jamamNum}`,
+        titleMl: `${effectiveDayInfo.dayMl} ${JAMAM_WORD_6LANG.ml} #${jamamNum}`,
+        dayLord: outerJamaResult.dayLord.nameEn,
+        dayLordTa: outerJamaResult.dayLord.nameTa,
+        activeJamamLord: activeLord.nameEn,
+        activeJamamLordTa: activeLord.nameTa,
+        startTime: outerJamaResult.startTimeFormatted,
+        endTime: outerJamaResult.endTimeFormatted,
+        durationMinutes: 90
+      };
+    })(),
     pillars: {
       udhayam: {
         signIndex: udhayamSignIndex,
@@ -3091,5 +3219,8 @@ export default {
   formatOuterDegreeDMS,
   SUN_TIMINGS_LABELS,
   formatSunTime12Hour,
-  formatCenterDateTime12Hour
+  formatCenterDateTime12Hour,
+  getLocalizedJamamBannerTitle,
+  getLocalizedJamamBannerLabel,
+  getLocalizedSunVeedhiName
 };

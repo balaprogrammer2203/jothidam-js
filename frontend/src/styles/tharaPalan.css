@@ -1,0 +1,1013 @@
+/* ==========================================================================
+   27 Nakshatra Thara Palan (Navatara Chakra / தாரா பலன்) Styles
+   ========================================================================== */
+
+.thara-palan-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem 1rem;
+  font-family: inherit;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Hero / Header Section
+-------------------------------------------------------------------------- */
+.thara-hero-card {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%);
+  border: 1.5px solid #fed7aa;
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.thara-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+.thara-hero-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #9a3412;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.25;
+}
+
+.thara-hero-subtitle {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 1.25rem 0;
+  max-width: 850px;
+}
+
+.thara-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.thara-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid #fdba74;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #7c2d12;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.thara-stat-pill.auspicious {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.thara-stat-pill.inauspicious {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Calculator Section
+-------------------------------------------------------------------------- */
+.thara-calc-card {
+  background: #ffffff;
+  border: 1.5px solid #fed7aa;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.06);
+}
+
+.thara-calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.thara-calc-title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: #9a3412;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.thara-calc-desc {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.thara-calc-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.thara-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.thara-select-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.thara-select-label .label-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  background: #e2e8f0;
+  border-radius: 4px;
+  color: #475569;
+}
+
+.thara-select-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.thara-select-input:focus {
+  border-color: #ea580c;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.thara-swap-btn {
+  background: #ffedd5;
+  border: 1.5px solid #fdba74;
+  color: #c2410c;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  margin-top: 1.25rem;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.thara-swap-btn:hover {
+  background: #ea580c;
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+/* Calculator Live Result Banner */
+.thara-calc-result-box {
+  background: linear-gradient(135deg, #fffbf5 0%, #fff7ed 100%);
+  border: 2px solid #fed7aa;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 8px -2px rgba(234, 88, 12, 0.08);
+}
+
+.thara-calc-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed #fed7aa;
+  padding-bottom: 0.75rem;
+}
+
+.thara-calc-formula {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: #9a3412;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thara-calc-count-badge {
+  background: #ea580c;
+  color: #ffffff;
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.thara-calc-stars-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #334155;
+}
+
+.thara-calc-star-pill {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+}
+
+.thara-calc-arrow {
+  color: #ea580c;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.thara-calc-result-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.thara-calc-tara-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.thara-calc-tara-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.thara-calc-tara-name.good {
+  color: #15803d;
+}
+
+.thara-calc-tara-name.bad {
+  color: #b91c1c;
+}
+
+.thara-calc-tara-name.moderate {
+  color: #b45309;
+}
+
+.thara-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.thara-status-tag.good {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.thara-status-tag.bad {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.thara-status-tag.moderate {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.thara-cycle-pill {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.thara-calc-palan-text {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.5;
+  margin: 0 0 0.85rem 0;
+}
+
+.thara-calc-extra-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.thara-extra-item {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.thara-extra-item strong {
+  color: #9a3412;
+  margin-right: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Matrix Grid Section: 3 Cycles (Janma, Karma, Adhana)
+-------------------------------------------------------------------------- */
+.thara-matrix-section {
+  margin-bottom: 2.5rem;
+}
+
+.thara-section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #9a3412;
+  margin: 0 0 0.4rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thara-section-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1.25rem 0;
+}
+
+.thara-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.thara-cycle-column {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.thara-cycle-col-header {
+  padding: 0.85rem 1rem;
+  background: #fff7ed;
+  border-bottom: 1.5px solid #fed7aa;
+}
+
+.thara-cycle-col-title {
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: #9a3412;
+  margin: 0 0 0.2rem 0;
+}
+
+.thara-cycle-col-sub {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.thara-cycle-stars-list {
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.thara-matrix-star-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.thara-matrix-star-row:hover {
+  transform: translateX(3px);
+  background: #f1f5f9;
+}
+
+.thara-matrix-star-row.active-selected {
+  border-color: #ea580c;
+  background: #fff7ed;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
+}
+
+.matrix-star-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.matrix-star-count {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.matrix-star-name {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: #1e293b;
+}
+
+.matrix-star-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.matrix-tara-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+.matrix-tara-badge.good {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.matrix-tara-badge.bad {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.matrix-tara-badge.moderate {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* --------------------------------------------------------------------------
+   Tabs Section (Reference Cards, 27 Table, Guidelines)
+-------------------------------------------------------------------------- */
+.thara-tabs-nav {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid #fed7aa;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.thara-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px 10px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.thara-tab-btn:hover {
+  color: #c2410c;
+  background: #fff7ed;
+}
+
+.thara-tab-btn.active {
+  color: #ea580c;
+  background: #ffedd5;
+  border-bottom: 3px solid #ea580c;
+}
+
+.thara-tab-count {
+  background: #fed7aa;
+  color: #7c2d12;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   Tab 1: 9 Navataras Reference Cards Grid
+-------------------------------------------------------------------------- */
+.thara-9cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.thara-card-item {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.thara-card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.08);
+}
+
+.thara-card-item.good {
+  border-top: 4px solid #16a34a;
+}
+
+.thara-card-item.bad {
+  border-top: 4px solid #dc2626;
+}
+
+.thara-card-item.moderate {
+  border-top: 4px solid #d97706;
+}
+
+.thara-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.thara-card-num-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thara-card-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.thara-card-num.good {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.thara-card-num.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.thara-card-num.moderate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.thara-card-name {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: #0f172a;
+}
+
+.thara-card-palan {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 0.85rem;
+  flex: 1;
+}
+
+.thara-card-meta {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  border: 1px solid #f1f5f9;
+}
+
+.thara-card-meta-line {
+  margin-bottom: 0.25rem;
+}
+
+.thara-card-meta-line:last-child {
+  margin-bottom: 0;
+}
+
+.thara-card-meta-line strong {
+  color: #334155;
+  margin-right: 0.3rem;
+}
+
+.thara-card-remedy {
+  font-size: 0.78rem;
+  color: #7c2d12;
+  background: #fff7ed;
+  border: 1px solid #ffedd5;
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   Tab 2: Full 27 Counts Master Table
+-------------------------------------------------------------------------- */
+.thara-table-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.thara-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.thara-filter-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.thara-filter-pill:hover {
+  background: #f1f5f9;
+}
+
+.thara-filter-pill.active {
+  background: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+.thara-search-input {
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 220px;
+}
+
+.thara-search-input:focus {
+  border-color: #ea580c;
+}
+
+.thara-table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.thara-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.thara-data-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 750;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.thara-data-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.thara-data-table tr:hover td {
+  background: #fafaf9;
+}
+
+.thara-table-count-badge {
+  font-weight: 800;
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  display: inline-block;
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Tab 3: Guidelines & FAQs
+-------------------------------------------------------------------------- */
+.thara-guidelines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.thara-guide-item {
+  background: #ffffff;
+  border: 1.5px solid #fed7aa;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.thara-guide-title {
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: #9a3412;
+  margin: 0 0 0.4rem 0;
+}
+
+.thara-guide-desc {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Support
+-------------------------------------------------------------------------- */
+html[data-theme="dark"] .thara-palan-page-container,
+[data-theme="dark"] .thara-palan-page-container,
+body.dark-theme .thara-palan-page-container {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .thara-hero-card,
+[data-theme="dark"] .thara-hero-card,
+body.dark-theme .thara-hero-card {
+  background: linear-gradient(135deg, #2a150c 0%, #1c140d 100%) !important;
+  border-color: #78350f !important;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .thara-hero-title,
+[data-theme="dark"] .thara-hero-title,
+body.dark-theme .thara-hero-title {
+  color: #fed7aa !important;
+}
+
+html[data-theme="dark"] .thara-hero-subtitle,
+[data-theme="dark"] .thara-hero-subtitle,
+body.dark-theme .thara-hero-subtitle {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .thara-stat-pill,
+[data-theme="dark"] .thara-stat-pill,
+body.dark-theme .thara-stat-pill {
+  background: #1e1b18 !important;
+  border-color: #78350f !important;
+  color: #fed7aa !important;
+}
+
+html[data-theme="dark"] .thara-calc-card,
+[data-theme="dark"] .thara-calc-card,
+body.dark-theme .thara-calc-card {
+  background: #181512 !important;
+  border-color: #451a03 !important;
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .thara-calc-title,
+[data-theme="dark"] .thara-calc-title,
+body.dark-theme .thara-calc-title,
+html[data-theme="dark"] .thara-section-title,
+[data-theme="dark"] .thara-section-title,
+body.dark-theme .thara-section-title {
+  color: #fdba74 !important;
+}
+
+html[data-theme="dark"] .thara-select-input,
+[data-theme="dark"] .thara-select-input,
+body.dark-theme .thara-select-input,
+html[data-theme="dark"] .thara-search-input,
+[data-theme="dark"] .thara-search-input,
+body.dark-theme .thara-search-input {
+  background: #231f1c !important;
+  border-color: #574d44 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .thara-swap-btn,
+[data-theme="dark"] .thara-swap-btn,
+body.dark-theme .thara-swap-btn {
+  background: #451a03 !important;
+  border-color: #9a3412 !important;
+  color: #fdba74 !important;
+}
+
+html[data-theme="dark"] .thara-calc-result-box,
+[data-theme="dark"] .thara-calc-result-box,
+body.dark-theme .thara-calc-result-box {
+  background: linear-gradient(135deg, #221810 0%, #1a120c 100%) !important;
+  border-color: #78350f !important;
+}
+
+html[data-theme="dark"] .thara-calc-palan-text,
+[data-theme="dark"] .thara-calc-palan-text,
+body.dark-theme .thara-calc-palan-text {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .thara-calc-extra-info,
+[data-theme="dark"] .thara-calc-extra-info,
+body.dark-theme .thara-calc-extra-info {
+  background: rgba(24, 21, 18, 0.9) !important;
+  border-color: #573318 !important;
+}
+
+html[data-theme="dark"] .thara-cycle-column,
+[data-theme="dark"] .thara-cycle-column,
+body.dark-theme .thara-cycle-column,
+html[data-theme="dark"] .thara-card-item,
+[data-theme="dark"] .thara-card-item,
+body.dark-theme .thara-card-item,
+html[data-theme="dark"] .thara-guide-item,
+[data-theme="dark"] .thara-guide-item,
+body.dark-theme .thara-guide-item {
+  background: #1c1815 !important;
+  border-color: #382e25 !important;
+}
+
+html[data-theme="dark"] .thara-cycle-col-header,
+[data-theme="dark"] .thara-cycle-col-header,
+body.dark-theme .thara-cycle-col-header {
+  background: #2a1b12 !important;
+  border-color: #573318 !important;
+}
+
+html[data-theme="dark"] .thara-matrix-star-row,
+[data-theme="dark"] .thara-matrix-star-row,
+body.dark-theme .thara-matrix-star-row {
+  background: #241f1a !important;
+  border-color: #382e25 !important;
+}
+
+html[data-theme="dark"] .thara-matrix-star-row.active-selected,
+[data-theme="dark"] .thara-matrix-star-row.active-selected,
+body.dark-theme .thara-matrix-star-row.active-selected {
+  background: #451a03 !important;
+  border-color: #ea580c !important;
+}
+
+html[data-theme="dark"] .matrix-star-name,
+[data-theme="dark"] .matrix-star-name,
+body.dark-theme .matrix-star-name,
+html[data-theme="dark"] .thara-card-name,
+[data-theme="dark"] .thara-card-name,
+body.dark-theme .thara-card-name {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .thara-card-meta,
+[data-theme="dark"] .thara-card-meta,
+body.dark-theme .thara-card-meta {
+  background: #241f1a !important;
+  border-color: #382e25 !important;
+}
+
+html[data-theme="dark"] .thara-card-remedy,
+[data-theme="dark"] .thara-card-remedy,
+body.dark-theme .thara-card-remedy {
+  background: #2e180d !important;
+  border-color: #572e18 !important;
+  color: #fdba74 !important;
+}
+
+html[data-theme="dark"] .thara-table-wrap,
+[data-theme="dark"] .thara-table-wrap,
+body.dark-theme .thara-table-wrap {
+  border-color: #382e25 !important;
+}
+
+html[data-theme="dark"] .thara-data-table th,
+[data-theme="dark"] .thara-data-table th,
+body.dark-theme .thara-data-table th {
+  background: #241f1a !important;
+  color: #f1f5f9 !important;
+  border-color: #382e25 !important;
+}
+
+html[data-theme="dark"] .thara-data-table td,
+[data-theme="dark"] .thara-data-table td,
+body.dark-theme .thara-data-table td {
+  border-color: #2b231d !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .thara-data-table tr:hover td,
+[data-theme="dark"] .thara-data-table tr:hover td,
+body.dark-theme .thara-data-table tr:hover td {
+  background: #28211b !important;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsiveness
+-------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .thara-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .thara-hero-title {
+    font-size: 1.5rem;
+  }
+
+  .thara-calc-controls {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .thara-swap-btn {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+
+  .thara-swap-btn:hover {
+    transform: rotate(270deg);
+  }
+
+  .thara-9cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

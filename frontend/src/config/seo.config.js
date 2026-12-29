@@ -209,6 +209,31 @@ export const PAGE_SEO_REGISTRY = {
     schemaType: 'ItemPage'
   },
 
+  // 6.3 27 Nakshatra Thara Palan (நவதாரா சக்கரம்)
+  'thara-palan': {
+    title: {
+      ta: '27 நட்சத்திர தாரா பலன் | நவதாரா சக்கரம் & தாரா பலம் அட்டவணை | Jothidam Portal',
+      en: '27 Nakshatra Thara Palan | Navatara Chakra & Tara Balam Calculator | Jothidam Portal',
+      hi: '27 नक्षत्र तारा फल | नव तारा चक्र एवं तारा बल कैलकुलेटर | Jothidam Portal',
+      te: '27 నక్షత్ర తారా బలం | నవతార చక్రం మరియు ఫలితాలు | Jothidam Portal',
+      kn: '27 ನಕ್ಷತ್ರ ತಾರಾ ಬಲ | ನವತಾರಾ ಚಕ್ರ ಮತ್ತು ಫಲಿತಾಂಶಗಳು | Jothidam Portal',
+      ml: '27 നക്ഷത്ര താരാ ഫലം | നവതാര ചക്രവും ഫലങ്ങളും | Jothidam Portal'
+    },
+    description: {
+      ta: '27 நட்சத்திரங்களுக்கான நவதாரா பலன், 3 சுற்றுகள் (ஜன்ம, கர்ம, ஆதான மண்டலங்கள்), சுப மற்றும் அசுப தாரைகள், பரிகாரங்கள் மற்றும் உடனடி தாரா பலம் கணிப்பு.',
+      en: 'Comprehensive 27 Nakshatra Thara Palan (Navatara Chakra) guide. Calculate Tara Balam between Janma and transit nakshatras across 3 cycles with auspiciousness ratings and remedies.',
+      hi: '27 नक्षत्रों का नव तारा फल, 3 पर्याय (जन्म, कर्म, आधान), शुभ व अशुभ ताराएं तथा त्वरित तारा बल कैलकुलेटर।',
+      te: '27 నక్షత్రాల నవతార బలం, 3 పర్యాయాలు, శుభ మరియు అశుభ తారలు మరియు నివారణలు.',
+      kn: '27 ನಕ್ಷತ್ರಗಳ ನವತಾರಾ ಫಲ, 3 ಪರ್ಯಾಯಗಳು ಮತ್ತು ತಾರಾ ಬಲ ಲೆಕ್ಕಾಚಾರ.',
+      ml: '27 നക്ഷത്രങ്ങളുടെ നവതാര ഫലം, 3 പര്യായങ്ങൾ, ശുഭാശുഭ താരങ്ങൾ എന്നിവയുടെ സമഗ്ര വിവരണം.'
+    },
+    keywords: [
+      'thara palan', 'tara balam', 'navatara', 'navatara chakra', '27 nakshatra thara palan',
+      'janma sampat vipat kshema', 'tarabalam calculator', 'tamil jothidam thara palan'
+    ],
+    schemaType: 'ItemPage'
+  },
+
   // 6.5 Daily Panchangam (இன்றைய பஞ்சாங்கம்)
   'daily-panchangam': {
     title: {

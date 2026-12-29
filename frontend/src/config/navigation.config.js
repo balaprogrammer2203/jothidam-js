@@ -184,6 +184,28 @@ export const PORTAL_NAVIGATION_TREE = [
             path: '/pushkara-navamsam-padam-list',
             badge: '24 Padas',
             icon: '🌟'
+          },
+          {
+            id: 'thara-palan',
+            title: {
+              en: '27 Nakshatra Thara Palan (Navatara)',
+              ta: '27 நட்சத்திர தாரா பலன் (நவதாரா)',
+              hi: '27 नक्षत्र तारा फल (नव तारा)',
+              te: '27 నక్షత్ర తారా బలం (నవతార)',
+              kn: '27 ನಕ್ಷತ್ರ ತಾರಾ ಬಲ (ನವತಾರಾ)',
+              ml: '27 നക്ഷത്ര താരാ ഫലം (നവതാര)'
+            },
+            desc: {
+              en: '9 Navataras & 3 Cycles Tara Balam calculation and reference',
+              ta: 'ஜன்மம், சம்பத்து முதல் பரம மைத்ரம் வரை 9 தாரை பலன்கள்',
+              hi: 'जन्म, सम्पत् से परम मित्र तक 9 तारा फल व चक्र',
+              te: 'జన్మ, సంపత్ నుండి పరమ మిత్ర వరకు 9 తారల ఫలితాలు',
+              kn: 'ಜನ್ಮ, ಸಂಪತ್ ಇಂದ ಪರಮ ಮಿತ್ರ ವರೆಗೆ 9 ತಾರಾ ಫಲಗಳು',
+              ml: 'ജന്മം, സമ്പത്ത് മുതൽ പരമ മിത്രം വരെയുള്ള 9 താര ഫലങ്ങൾ'
+            },
+            path: ROUTES.ZODIAC.THARA_PALAN,
+            badge: 'Navatara',
+            icon: '🔮'
           }
         ]
       },

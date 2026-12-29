@@ -29,7 +29,8 @@ export const ROUTES = {
     PLANETS: '/zodiac/navagraha-planets',
     PLANET_DIGNITIES: '/zodiac/planet-dignities',
     KALACHAKRAM: '/zodiac/kalachakram-360',
-    PUSHKARA_NAVAMSA: '/pushkara-navamsam-padam-list'
+    PUSHKARA_NAVAMSA: '/pushkara-navamsam-padam-list',
+    THARA_PALAN: '/thara-palan'
   },
 
   // 4. Krishnamurti Paddhati (KP) Astrology
@@ -90,6 +91,11 @@ export const LEGACY_ROUTE_REDIRECTS = [
   { from: '/pushkara-navamsa', to: '/pushkara-navamsam-padam-list' },
   { from: '/pushkara-navamsa-padam-list', to: '/pushkara-navamsam-padam-list' },
   { from: '/zodiac/pushkara-navamsam-padam-list', to: '/pushkara-navamsam-padam-list' },
+  { from: '/zodiac/thara-palan', to: '/thara-palan' },
+  { from: '/thara-palan-list', to: '/thara-palan' },
+  { from: '/tara-balam', to: '/thara-palan' },
+  { from: '/navatara', to: '/thara-palan' },
+  { from: '/navatara-chakra', to: '/thara-palan' },
   { from: '/kp-horary', to: ROUTES.KP_ASTROLOGY.HORARY },
   { from: '/tithis', to: ROUTES.PANCHANGAM.TITHIS },
   { from: '/yogas', to: ROUTES.PANCHANGAM.YOGAS },

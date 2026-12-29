@@ -27,6 +27,8 @@ export const API_ENDPOINTS = {
   MASTER_PLANET_DIGNITIES: '/astrology/master/planet-dignities',
   MASTER_PUSHKARA_NAVAMSA: '/astrology/master/pushkara-navamsam',
   MASTER_PUSHKARA_NAVAMSA_PADAM_LIST: '/astrology/master/pushkara-navamsam-padam-list',
+  MASTER_THARA_PALAN: '/astrology/master/thara-palan',
+  MASTER_THARA_PALAN_LIST: '/astrology/master/thara-palan-list',
   
   // Admin Endpoints
   ADMIN_STATS: '/admin/stats',

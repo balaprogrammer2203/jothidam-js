@@ -79,13 +79,13 @@ export const DAY_LORD_CYCLE_INDEX = {
 
 // Day Lords for the 7 days of the week (0: Sunday to 6: Saturday)
 export const DAY_LORDS = [
-  { dayIndex: 0, dayEn: 'Sunday', dayTa: 'ஞாயிறு', planet: 'Sun', jamaPlanetIndex: 0 },
-  { dayIndex: 1, dayEn: 'Monday', dayTa: 'திங்கள்', planet: 'Moon', jamaPlanetIndex: 2 },
-  { dayIndex: 2, dayEn: 'Tuesday', dayTa: 'செவ்வாய்', planet: 'Mars', jamaPlanetIndex: 7 },
-  { dayIndex: 3, dayEn: 'Wednesday', dayTa: 'புதன்', planet: 'Mercury', jamaPlanetIndex: 5 },
-  { dayIndex: 4, dayEn: 'Thursday', dayTa: 'வியாழன்', planet: 'Jupiter', jamaPlanetIndex: 6 },
-  { dayIndex: 5, dayEn: 'Friday', dayTa: 'வெள்ளி', planet: 'Venus', jamaPlanetIndex: 4 },
-  { dayIndex: 6, dayEn: 'Saturday', dayTa: 'சனி', planet: 'Saturn', jamaPlanetIndex: 3 }
+  { dayIndex: 0, dayEn: 'Sunday', dayTa: 'ஞாயிறு கிழமை', dayHi: 'रविवार', dayTe: 'ఆదివారం', dayKn: 'ಭಾನುವಾರ', dayMl: 'ഞായറാഴ്ച', planet: 'Sun', jamaPlanetIndex: 0 },
+  { dayIndex: 1, dayEn: 'Monday', dayTa: 'திங்கள் கிழமை', dayHi: 'सोमवार', dayTe: 'సోమవారం', dayKn: 'ಸೋಮವಾರ', dayMl: 'തിങ്കളാഴ്ച', planet: 'Moon', jamaPlanetIndex: 2 },
+  { dayIndex: 2, dayEn: 'Tuesday', dayTa: 'செவ்வாய் கிழமை', dayHi: 'मंगलवार', dayTe: 'మంగళవారం', dayKn: 'ಮಂಗಳವಾರ', dayMl: 'ചൊവ്വാഴ്ച', planet: 'Mars', jamaPlanetIndex: 7 },
+  { dayIndex: 3, dayEn: 'Wednesday', dayTa: 'புதன் கிழமை', dayHi: 'बुधवार', dayTe: 'బుధవారం', dayKn: 'ಬುಧವಾರ', dayMl: 'ബുധനാഴ്ച', planet: 'Mercury', jamaPlanetIndex: 5 },
+  { dayIndex: 4, dayEn: 'Thursday', dayTa: 'வியாழன் கிழமை', dayHi: 'गुरुवार', dayTe: 'గురువారం', dayKn: 'ಗುರುವಾರ', dayMl: 'വ്യാഴാഴ്ച', planet: 'Jupiter', jamaPlanetIndex: 6 },
+  { dayIndex: 5, dayEn: 'Friday', dayTa: 'வெள்ளி கிழமை', dayHi: 'शुक्रवार', dayTe: 'శుక్రవారం', dayKn: 'ಶುಕ್ರವಾರ', dayMl: 'വെള്ളിയാഴ്ച', planet: 'Venus', jamaPlanetIndex: 4 },
+  { dayIndex: 6, dayEn: 'Saturday', dayTa: 'சனி கிழமை', dayHi: 'शनिवार', dayTe: 'శనివారం', dayKn: 'ಶನಿವಾರ', dayMl: 'ശനിയാഴ്ച', planet: 'Saturn', jamaPlanetIndex: 3 }
 ];
 
 export function parseTimeToSeconds(timeStr) {
@@ -1170,17 +1170,27 @@ export function calculateJamakkolKeyNotes(input, lang = 'ta') {
     return `${p.displayName} (${Math.round(p.totalLongitude)}°)`;
   }
 
+  function formatStandingPlanetsList(planets) {
+    if (!planets || planets.length === 0) return noneText;
+    const gochara = planets.filter(p => !p.isJama);
+    const jama = planets.filter(p => p.isJama);
+    return [...gochara, ...jama].map(p => p.displayName).join(', ');
+  }
+
   return {
+    udhayamStandingPlanets: formatStandingPlanetsList(udStanding),
     udhayamStandingAspects: udStandingPairs.length > 0 ? udStandingPairs.join(', ') : noneText,
     udhayamAspectingPlanets: udAspecting.length > 0 ? udAspecting.map(p => p.displayName).join(', ') : noneText,
     arudamFromUdhayam: arFromUd,
     udhayamFromArudam: udFromAr,
+    aarudamStandingPlanets: formatStandingPlanetsList(arStanding),
     aarudamStandingAspects: arStandingPairs.length > 0 ? arStandingPairs.join(', ') : noneText,
     aarudamAspectingPlanets: arAspecting.length > 0 ? arAspecting.map(p => p.displayName).join(', ') : noneText,
     udhayamNextTouch: nextUd ? `${nextUd.displayName} (${Math.round(nextUd.totalLongitude)}°)` : noneText,
     udhayamApproachingPlanet: formatApproachPlanet(approachUd),
     aarudamNextTouch: nextAr ? `${nextAr.displayName} (${Math.round(nextAr.totalLongitude)}°)` : noneText,
     aarudamApproachingPlanet: formatApproachPlanet(approachAr),
+    kavippuStandingPlanets: formatStandingPlanetsList(kvStanding),
     kavippuAspectingPlanets: kvAspecting.length > 0 ? kvAspecting.map(p => p.displayName).join(', ') : noneText,
     kavippuStandingAspects: kvStandingPairs.length > 0 ? kvStandingPairs.join(', ') : noneText,
     kavippuNextTouchPlanet: nextKv ? nextKv.displayName : noneText,
@@ -2044,21 +2054,29 @@ export async function calculateJamakkolPrasannam({
       displayDateStr: `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`,
       displayDateTimeStr: `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year} · ${formattedTimeWithSec}`
     },
-    jamam: {
-      number: jamamNumber,
-      isDayTime: outerJamaResult.isDay,
-      periodName: outerJamaResult.isDay ? 'Day Jamam' : 'Night Jamam',
-      periodNameTa: outerJamaResult.isDay ? 'பகல் ஜாமம்' : 'இரவு ஜாமம்',
-      titleEn: `${outerJamaResult.dayLord.nameEn} Jamam # ${jamamNumber}`,
-      titleTa: `${outerJamaResult.dayLord.nameTa}க்கிழமை ஜாமம் #${jamamNumber}`,
-      startTime: outerJamaResult.startTimeFormatted,
-      endTime: outerJamaResult.endTimeFormatted,
-      durationMinutes: 90,
-      dayLord: outerJamaResult.dayLord.nameEn,
-      dayLordTa: outerJamaResult.dayLord.nameTa,
-      activeJamamLord: activeJamamLord.nameEn,
-      activeJamamLordTa: activeJamamLord.nameTa
-    },
+    jamam: (() => {
+      const effectiveDayInfo = DAY_LORDS.find(d => d.dayIndex === outerJamaResult.effectiveDayOfWeek) || DAY_LORDS[6];
+      return {
+        number: jamamNumber,
+        effectiveDayOfWeek: outerJamaResult.effectiveDayOfWeek,
+        isDayTime: outerJamaResult.isDay,
+        periodName: outerJamaResult.isDay ? 'Day Jamam' : 'Night Jamam',
+        periodNameTa: outerJamaResult.isDay ? 'பகல் ஜாமம்' : 'இரவு ஜாமம்',
+        titleEn: `${effectiveDayInfo.dayEn} Jamam #${jamamNumber}`,
+        titleTa: `${effectiveDayInfo.dayTa} ஜாமம் #${jamamNumber}`,
+        titleHi: `${effectiveDayInfo.dayHi} जामम #${jamamNumber}`,
+        titleTe: `${effectiveDayInfo.dayTe} జామం #${jamamNumber}`,
+        titleKn: `${effectiveDayInfo.dayKn} ಜಾಮಂ #${jamamNumber}`,
+        titleMl: `${effectiveDayInfo.dayMl} ജാമം #${jamamNumber}`,
+        startTime: outerJamaResult.startTimeFormatted,
+        endTime: outerJamaResult.endTimeFormatted,
+        durationMinutes: 90,
+        dayLord: outerJamaResult.dayLord.nameEn,
+        dayLordTa: outerJamaResult.dayLord.nameTa,
+        activeJamamLord: activeJamamLord.nameEn,
+        activeJamamLordTa: activeJamamLord.nameTa
+      };
+    })(),
     sunTimes,
     pillars: {
       udhayam: {

@@ -6,6 +6,7 @@ import JamakolChartCard from '../components/JamakolChartCard';
 import Jamakol12RasiRaysChart from '../components/Jamakol12RasiRaysChart';
 import JamakolGeneralRaysCard from '../components/JamakolGeneralRaysCard';
 import JamakolKeyNotesCard from '../components/JamakolKeyNotesCard';
+import JamakolSpecialNotesCard from '../components/JamakolSpecialNotesCard';
 import JamakolPlanetaryStatusTables from '../components/JamakolPlanetaryStatusTables';
 import JamakolRaysTable from '../components/JamakolRaysTable';
 import JamakolPositionsAndSphutasTables from '../components/JamakolPositionsAndSphutasTables';
@@ -24,76 +25,18 @@ import {
   computeLocalJamakkol,
   PRESET_CITIES,
   AYANAMSA_OPTIONS,
-  getLocalizedPlanetCode
+  getLocalizedPlanetCode,
+  getLocalizedJamamBannerTitle,
+  getLocalizedJamamBannerLabel,
+  getLocalizedSunVeedhiName
 } from '../../../utils/jamakkol.utils';
+import {
+  getInitialDate,
+  getInitialTime,
+  getSavedJamakolCity as getSavedCity,
+  saveJamakolCityPreference as saveCityPreference
+} from '../constants/jamakol.constants';
 import '../../../styles/jamakolPrasannam.css';
-
-// Helpers to pre-fill current date, time, and default location (Chennai) like in Kadikara Prasannam page
-const getInitialDate = () => {
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, '0');
-  const dd = String(today.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
-};
-
-const getInitialTime = () => {
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
-  const min = String(now.getMinutes()).padStart(2, '0');
-  const sec = String(now.getSeconds()).padStart(2, '0');
-  return `${hh}:${min}:${sec}`;
-};
-
-const DEFAULT_CITY = PRESET_CITIES.find((c) => c.name === 'Chennai') || PRESET_CITIES[1] || {
-  name: 'Chennai',
-  lat: 13.0827,
-  lng: 80.2707,
-  names: {
-    en: 'Chennai',
-    ta: 'சென்னை',
-    hi: 'चेन्नई',
-    te: 'చెన్నై',
-    kn: 'ಚೆನ್ನೈ',
-    ml: 'ചെന്നൈ'
-  }
-};
-
-const JAMAKOL_CITY_STORAGE_KEY = 'jothidam_jamakol_city';
-
-// Long-term storage helper: defaults to Chennai for first-time user, otherwise recalls user's selected city
-const getSavedCity = () => {
-  if (typeof window === 'undefined') return DEFAULT_CITY;
-  try {
-    const saved = localStorage.getItem(JAMAKOL_CITY_STORAGE_KEY) || localStorage.getItem('jothidam_user_city');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.name && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
-        return parsed;
-      }
-    }
-  } catch (e) {
-    console.warn('Failed to read saved city preference:', e);
-  }
-  return DEFAULT_CITY;
-};
-
-// Store selected city long-term in localStorage for subsequent visits
-const saveCityPreference = (city) => {
-  if (typeof window === 'undefined' || !city || !city.name) return;
-  try {
-    const toSave = {
-      name: city.name,
-      lat: Number(city.lat),
-      lng: Number(city.lng),
-      names: city.names || { en: city.name, ta: city.name }
-    };
-    localStorage.setItem(JAMAKOL_CITY_STORAGE_KEY, JSON.stringify(toSave));
-    localStorage.setItem('jothidam_user_city', JSON.stringify(toSave));
-  } catch (e) {
-    console.warn('Failed to save city preference:', e);
-  }
-};
 
 export default function JamakolPrasannamPage() {
   const { t, i18n } = useTranslation(['astrology', 'common']);
@@ -459,32 +402,6 @@ export default function JamakolPrasannamPage() {
         </p>
       </div>
 
-      {/* Jamam Status Banner */}
-      <div className="jamam-banner">
-        <div className="jamam-info-pill-group">
-          <div className="jamam-pill accent">
-            <span>⏰</span>
-            <span>{currentLang === 'ta' ? jamam.titleTa : jamam.titleEn}</span>
-          </div>
-          <div className="jamam-pill">
-            <span className="jamam-pill-label">{currentLang === 'ta' ? 'கிழமை அதிபதி' : 'Day Lord'}:</span>
-            <span>{getLocalizedPlanetCode(jamam.dayLord, currentLang)}</span>
-          </div>
-          <div className="jamam-pill">
-            <span className="jamam-pill-label">{currentLang === 'ta' ? 'ஜாம அதிபதி' : 'Jamam Lord'}:</span>
-            <span>{getLocalizedPlanetCode(jamam.activeJamamLord, currentLang)}</span>
-          </div>
-          <div className="jamam-pill">
-            <span className="jamam-pill-label">{currentLang === 'ta' ? 'சூரிய வீதி' : "Sun's Veedhi"}:</span>
-            <span>{currentLang === 'ta' ? (pillars.kavippu?.veedhiNameTa || 'ரிஷப வீதி') : (pillars.kavippu?.veedhiName || 'Rishaba Veedhi')}</span>
-          </div>
-        </div>
-        <div className="jamam-pill">
-          <span>⌛</span>
-          <span>{jamam.startTime} – {jamam.endTime}</span>
-        </div>
-      </div>
-
       {/* Input Controls Card */}
       <div className="jamakol-controls-card">
         <div className="jamakol-form-container">
@@ -695,12 +612,44 @@ export default function JamakolPrasannamPage() {
         </div>
       </div>
 
+      {/* Jamam Info Pill */}
+      <div className="jamam-banner">
+        <div className="jamam-info-pill-group">
+          <div className="jamam-pill accent">
+            <span>⏰</span>
+            <span>{getLocalizedJamamBannerTitle(jamam, currentLang)}</span>
+          </div>
+          <div className="jamam-pill">
+            <span className="jamam-pill-label">{getLocalizedJamamBannerLabel('dayLordLabel', currentLang)}:</span>
+            <span>{getLocalizedPlanetCode(jamam.dayLord, currentLang)}</span>
+          </div>
+          <div className="jamam-pill">
+            <span className="jamam-pill-label">{getLocalizedJamamBannerLabel('jamamLordLabel', currentLang)}:</span>
+            <span>{getLocalizedPlanetCode(jamam.activeJamamLord, currentLang)}</span>
+          </div>
+          <div className="jamam-pill">
+            <span className="jamam-pill-label">{getLocalizedJamamBannerLabel('sunVeedhiLabel', currentLang)}:</span>
+            <span>{getLocalizedSunVeedhiName(pillars.kavippu?.veedhiName || pillars.kavippu?.veedhiNameTa, currentLang)}</span>
+          </div>
+        </div>
+        <div className="jamam-pill">
+          <span>⌛</span>
+          <span>{jamam.startTime} – {jamam.endTime}</span>
+        </div>
+      </div>
+
       {/* The Central Chart Card (Matches exact screenshot layout) */}
       <JamakolChartCard
         chartData={chartData}
         dateTimeStr={chartData?.metadata?.displayDateTimeStr}
         cityName={inputPlace || selectedCity.name || 'Chennai'}
         onChangeCity={handleChangeCityClick}
+        lang={currentLang}
+      />
+
+      {/* Special Observations Tile Card (★ சிறப்புக் குறிப்புகள்) */}
+      <JamakolSpecialNotesCard
+        chartData={chartData}
         lang={currentLang}
       />
 

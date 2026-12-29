@@ -1,114 +1,17 @@
 import React, { useMemo } from 'react';
 import { JAMAKKOL_RASIS } from '../../../utils/jamakkol.utils';
-
-// Classical Rasi Rays (12 Signs: Aries to Pisces)
-// மேஷம்: 7, ரிஷபம்: 8, மிதுனம்: 5, கடகம்: 3, சிம்மம்: 7, கன்னி: 11,
-// துலாம்: 2, விருச்சிகம்: 4, தனுசு: 6, மகரம்: 8, கும்பம்: 8, மீனம்: 27
-const RASI_RAYS = [7, 8, 5, 3, 7, 11, 2, 4, 6, 8, 8, 27];
-
-// Classical Base Planet Rays
-// Sun: 5, Moon: 21, Mars: 8, Mercury: 16, Jupiter: 10, Venus: 20, Saturn: 4, Rahu: 4, Ketu: 4
-const BASE_PLANET_RAYS = {
-  sun: 5,
-  moon: 21,
-  mars: 8,
-  mercury: 16,
-  jupiter: 10,
-  venus: 20,
-  saturn: 4,
-  rahu: 4,
-  ketu: 4,
-  snake: 4
-};
-
-// Classical Exaltation Signs (உச்ச ராசிகள்)
-const EXALTATIONS = {
-  sun: 0,     // Aries
-  moon: 1,    // Taurus
-  mars: 9,    // Capricorn
-  mercury: 5, // Virgo
-  jupiter: 3, // Cancer
-  venus: 11,  // Pisces
-  saturn: 6,  // Libra
-  rahu: 1,    // Taurus
-  ketu: 7,    // Scorpio
-  snake: 1
-};
-
-// Classical Debilitation Signs (நீச ராசிகள்)
-const DEBILITATIONS = {
-  sun: 6,     // Libra
-  moon: 7,    // Scorpio
-  mars: 3,    // Cancer
-  mercury: 11,// Pisces
-  jupiter: 9, // Capricorn
-  venus: 5,   // Virgo
-  saturn: 0,  // Aries
-  rahu: 7,    // Scorpio
-  ketu: 1,    // Taurus
-  snake: 7
-};
-
-// Classical Own Signs (ஆட்சி ராசிகள்)
-const OWN_SIGNS = {
-  sun: [4],
-  moon: [3],
-  mars: [0, 7],
-  mercury: [2, 5],
-  jupiter: [8, 11],
-  venus: [1, 6],
-  saturn: [9, 10]
-};
-
-// Short names for occupying planets
-const SHORT_NAMES_TA = {
-  sun: 'சூரியன்',
-  moon: 'சந்திரன்',
-  mars: 'செவ்வாய்',
-  mercury: 'புதன்',
-  jupiter: 'குரு',
-  venus: 'சுக்கிரன்',
-  saturn: 'சனி',
-  rahu: 'ராகு',
-  ketu: 'கேது',
-  snake: 'பாம்பு'
-};
-
-const SHORT_NAMES_EN = {
-  sun: 'Sun',
-  moon: 'Moon',
-  mars: 'Mars',
-  mercury: 'Mercury',
-  jupiter: 'Jupiter',
-  venus: 'Venus',
-  saturn: 'Saturn',
-  rahu: 'Rahu',
-  ketu: 'Ketu',
-  snake: 'Snake'
-};
-
-// Standard Gochara keys order (9 planets)
-const GOCHARA_KEYS_ORDER = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
-
-// Standard Jama keys order (8 planets)
-const JAMA_KEYS_ORDER = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'snake'];
-
-// Helper to normalize planet key
-function normalizeKey(str) {
-  if (!str) return '';
-  const clean = String(str).replace(/[^a-zA-Z]/g, '').toLowerCase();
-  if (clean.includes('sun')) return 'sun';
-  if (clean.includes('moon')) return 'moon';
-  if (clean.includes('mars')) return 'mars';
-  if (clean.includes('mercury')) return 'mercury';
-  if (clean.includes('jupiter')) return 'jupiter';
-  if (clean.includes('venus')) return 'venus';
-  if (clean.includes('saturn')) return 'saturn';
-  if (clean.includes('rahu')) return 'rahu';
-  if (clean.includes('ketu')) return 'ketu';
-  if (clean.includes('snake')) return 'snake';
-  return clean;
-}
+import {
+  RASI_RAYS,
+  BASE_PLANET_RAYS,
+  EXALTATIONS,
+  DEBILITATIONS,
+  OWN_SIGNS,
+  SHORT_NAMES_TA,
+  SHORT_NAMES_EN,
+  GOCHARA_KEYS_ORDER,
+  JAMA_KEYS_ORDER,
+  normalizePlanetKey as normalizeKey
+} from '../constants/jamakol.constants';
 
 // Get localized Rasi name
 function getRasi(signIndex, lang = 'ta') {

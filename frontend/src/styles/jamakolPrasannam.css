@@ -3462,34 +3462,35 @@ body.dark-theme .jk-field-group label,
 }
 
 /* ==========================================================================
-   Key Prasanna Notes Card (முக்கிய பிரசன்ன குறிப்புகள்)
+   Key Prasanna Notes Card (முக்கிய பிரசன்ன குறிப்புகள்) - Tile Card View
    ========================================================================== */
 .jk-key-notes-card {
   background: #fffdf9;
   border: 1.5px solid #fed7aa;
-  border-radius: 12px;
-  padding: 1.35rem 1.5rem;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
   margin: 1.75rem 0;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.06);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
   transition: all 0.25s ease;
 }
 
 .jk-key-notes-header {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.15rem;
-  padding-bottom: 0.5rem;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #ffedd5;
 }
 
 .jk-key-notes-icon {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
 .jk-key-notes-title {
-  font-size: 1.18rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 800;
   color: #c2410c;
   margin: 0;
   letter-spacing: -0.01em;
@@ -3498,42 +3499,181 @@ body.dark-theme .jk-field-group label,
 .jk-key-notes-content {
   display: flex;
   flex-direction: column;
+  gap: 0.9rem;
 }
 
-.jk-kn-group {
+/* Distance Summary Body inside Tile 1 */
+.jk-kn-dist-body {
+  justify-content: center;
+  flex: 1;
+  gap: 0.7rem;
+}
+
+.jk-kn-dist-item {
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+}
+
+.jk-kn-dist-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 1.85rem;
+  padding: 0 0.55rem;
+  border-radius: 8px;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+}
+
+/* 2x2 Tile Cards Grid (All 4 Cards: 2 tiles per row) */
+.jk-kn-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.jk-kn-tile {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  padding: 0.35rem 0 0.65rem 0;
+  gap: 0.65rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.jk-kn-group:not(:last-child) {
-  border-bottom: 1px dotted #e2e8f0;
-  margin-bottom: 0.4rem;
+.jk-kn-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
-.jk-kn-row {
+.jk-kn-tile.tile-distance {
+  border-top: 3.5px solid #d97706;
+}
+
+.jk-kn-tile.tile-udhayam {
+  border-top: 3.5px solid #6d28d9;
+}
+
+.jk-kn-tile.tile-aarudam {
+  border-top: 3.5px solid #0284c7;
+}
+
+.jk-kn-tile.tile-kavippu {
+  border-top: 3.5px solid #dc2626;
+}
+
+.jk-kn-tile-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  font-size: 0.95rem;
-  line-height: 1.75;
-  color: #292524;
-  padding: 0.25rem 0;
-  border-bottom: 1px dotted #f8fafc;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #e2e8f0;
 }
 
-.jk-kn-row:last-child {
-  border-bottom: none;
+.jk-kn-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1c1917;
+}
+
+.jk-kn-tile.tile-distance .jk-kn-tile-title {
+  color: #9a3412;
+}
+
+.jk-kn-tile.tile-udhayam .jk-kn-tile-title {
+  color: #4c1d95;
+}
+
+.jk-kn-tile.tile-aarudam .jk-kn-tile-title {
+  color: #075985;
+}
+
+.jk-kn-tile.tile-kavippu .jk-kn-tile-title {
+  color: #991b1b;
+}
+
+.jk-kn-tile-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.jk-kn-tile.tile-distance .jk-kn-tile-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.jk-kn-tile.tile-udhayam .jk-kn-tile-badge {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+
+.jk-kn-tile.tile-aarudam .jk-kn-tile-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.jk-kn-tile.tile-kavippu .jk-kn-tile-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.jk-kn-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jk-kn-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  padding: 0.38rem 0.55rem;
+  border-radius: 8px;
+  background: #fafaf9;
+  border: 1px solid #f5f5f4;
+}
+
+.jk-kn-item.is-block {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
 }
 
 .jk-kn-label {
   font-weight: 600;
-  color: #292524;
-  margin-right: 0.35rem;
+  color: #57534e;
+  font-size: 0.81rem;
+  flex-shrink: 0;
 }
 
 .jk-kn-val {
   font-weight: 700;
+  font-size: 0.86rem;
+  text-align: right;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.jk-kn-item.is-block .jk-kn-val {
+  text-align: left;
 }
 
 .jk-val-pairs {
@@ -3544,58 +3684,277 @@ body.dark-theme .jk-field-group label,
   color: #15803d;
 }
 
-.jk-val-number {
-  color: #1e3a8a;
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-
 .jk-val-touch {
   color: #c2410c;
 }
 
-.jk-kn-retro {
-  font-weight: 700;
+.jk-val-standing {
+  color: #1e3a8a;
+}
+
+.jk-kn-standing-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.32rem;
+}
+
+.jk-kn-planet-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.79rem;
+  font-weight: 750;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.jk-kn-planet-chip.is-gochara {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.jk-kn-planet-chip.is-jama {
+  background: #fff7ed;
   color: #c2410c;
-  margin-left: 0.25rem;
+  border: 1px solid #fed7aa;
+}
+
+.jk-kn-muted {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.jk-kn-touch-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.jk-kn-retro-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.jk-kn-pair-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.jk-kn-pair-chip {
+  display: block;
+  font-size: 0.81rem;
+  line-height: 1.4;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #fff7ed;
+  border: 1px solid #ffedd5;
+  color: #c2410c;
+}
+
+@media (max-width: 640px) {
+  .jk-key-notes-card {
+    padding: 0.95rem;
+  }
+  .jk-kn-tiles-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .jk-kn-item:not(.jk-kn-dist-item) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+  .jk-kn-dist-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .jk-kn-val,
+  .jk-kn-touch-wrap,
+  .jk-kn-standing-chips {
+    text-align: left;
+    justify-content: flex-start;
+  }
 }
 
 /* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .jk-key-notes-card {
-    background: #1c1917;
-    border-color: #7c2d12;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  }
+html[data-theme="dark"] .jk-key-notes-card,
+[data-theme="dark"] .jk-key-notes-card,
+body.dark-theme .jk-key-notes-card,
+.dark .jk-key-notes-card {
+  background: #1c1917;
+  border-color: #7c2d12;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
 
-  .jk-key-notes-title {
-    color: #fb923c;
-  }
+html[data-theme="dark"] .jk-key-notes-header,
+[data-theme="dark"] .jk-key-notes-header,
+body.dark-theme .jk-key-notes-header,
+.dark .jk-key-notes-header {
+  border-bottom-color: #44403c;
+}
 
-  .jk-kn-label {
-    color: #e7e5e4;
-  }
+html[data-theme="dark"] .jk-key-notes-title,
+[data-theme="dark"] .jk-key-notes-title,
+body.dark-theme .jk-key-notes-title,
+.dark .jk-key-notes-title {
+  color: #fb923c;
+}
 
-  .jk-kn-row {
-    color: #d6d3d1;
-    border-bottom-color: #292524;
-  }
+html[data-theme="dark"] .jk-kn-dist-num,
+[data-theme="dark"] .jk-kn-dist-num,
+body.dark-theme .jk-kn-dist-num,
+.dark .jk-kn-dist-num {
+  background: #1d4ed8;
+}
 
-  .jk-kn-group:not(:last-child) {
-    border-bottom-color: #44403c;
-  }
+html[data-theme="dark"] .jk-kn-tile.tile-distance .jk-kn-tile-title,
+[data-theme="dark"] .jk-kn-tile.tile-distance .jk-kn-tile-title,
+body.dark-theme .jk-kn-tile.tile-distance .jk-kn-tile-title,
+.dark .jk-kn-tile.tile-distance .jk-kn-tile-title {
+  color: #fdba74;
+}
 
-  .jk-val-pairs, .jk-val-touch, .jk-kn-retro {
-    color: #f97316;
-  }
+html[data-theme="dark"] .jk-kn-tile.tile-distance .jk-kn-tile-badge,
+[data-theme="dark"] .jk-kn-tile.tile-distance .jk-kn-tile-badge,
+body.dark-theme .jk-kn-tile.tile-distance .jk-kn-tile-badge,
+.dark .jk-kn-tile.tile-distance .jk-kn-tile-badge {
+  background: #451a03;
+  color: #fde68a;
+  border-color: #92400e;
+}
 
-  .jk-val-aspects {
-    color: #4ade80;
-  }
+html[data-theme="dark"] .jk-kn-tile,
+[data-theme="dark"] .jk-kn-tile,
+body.dark-theme .jk-kn-tile,
+.dark .jk-kn-tile {
+  background: #231f1c;
+  border-color: #3f3832;
+}
 
-  .jk-val-number {
-    color: #60a5fa;
-  }
+html[data-theme="dark"] .jk-kn-tile-header,
+[data-theme="dark"] .jk-kn-tile-header,
+body.dark-theme .jk-kn-tile-header,
+.dark .jk-kn-tile-header {
+  border-bottom-color: #3f3832;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-udhayam .jk-kn-tile-title,
+[data-theme="dark"] .jk-kn-tile.tile-udhayam .jk-kn-tile-title,
+body.dark-theme .jk-kn-tile.tile-udhayam .jk-kn-tile-title,
+.dark .jk-kn-tile.tile-udhayam .jk-kn-tile-title {
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-aarudam .jk-kn-tile-title,
+[data-theme="dark"] .jk-kn-tile.tile-aarudam .jk-kn-tile-title,
+body.dark-theme .jk-kn-tile.tile-aarudam .jk-kn-tile-title,
+.dark .jk-kn-tile.tile-aarudam .jk-kn-tile-title {
+  color: #7dd3fc;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-kavippu .jk-kn-tile-title,
+[data-theme="dark"] .jk-kn-tile.tile-kavippu .jk-kn-tile-title,
+body.dark-theme .jk-kn-tile.tile-kavippu .jk-kn-tile-title,
+.dark .jk-kn-tile.tile-kavippu .jk-kn-tile-title {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-udhayam .jk-kn-tile-badge,
+[data-theme="dark"] .jk-kn-tile.tile-udhayam .jk-kn-tile-badge,
+body.dark-theme .jk-kn-tile.tile-udhayam .jk-kn-tile-badge,
+.dark .jk-kn-tile.tile-udhayam .jk-kn-tile-badge {
+  background: #2e1065;
+  color: #ddd6fe;
+  border-color: #5b21b6;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-aarudam .jk-kn-tile-badge,
+[data-theme="dark"] .jk-kn-tile.tile-aarudam .jk-kn-tile-badge,
+body.dark-theme .jk-kn-tile.tile-aarudam .jk-kn-tile-badge,
+.dark .jk-kn-tile.tile-aarudam .jk-kn-tile-badge {
+  background: #0c4a6e;
+  color: #bae6fd;
+  border-color: #0369a1;
+}
+
+html[data-theme="dark"] .jk-kn-tile.tile-kavippu .jk-kn-tile-badge,
+[data-theme="dark"] .jk-kn-tile.tile-kavippu .jk-kn-tile-badge,
+body.dark-theme .jk-kn-tile.tile-kavippu .jk-kn-tile-badge,
+.dark .jk-kn-tile.tile-kavippu .jk-kn-tile-badge {
+  background: #450a0a;
+  color: #fecaca;
+  border-color: #991b1b;
+}
+
+html[data-theme="dark"] .jk-kn-item,
+[data-theme="dark"] .jk-kn-item,
+body.dark-theme .jk-kn-item,
+.dark .jk-kn-item {
+  background: #1a1715;
+  border-color: #2e2925;
+}
+
+html[data-theme="dark"] .jk-kn-label,
+[data-theme="dark"] .jk-kn-label,
+body.dark-theme .jk-kn-label,
+.dark .jk-kn-label {
+  color: #a8a29e;
+}
+
+html[data-theme="dark"] .jk-val-pairs,
+[data-theme="dark"] .jk-val-pairs,
+body.dark-theme .jk-val-pairs,
+.dark .jk-val-pairs,
+html[data-theme="dark"] .jk-val-touch,
+[data-theme="dark"] .jk-val-touch,
+body.dark-theme .jk-val-touch,
+.dark .jk-val-touch {
+  color: #fb923c;
+}
+
+html[data-theme="dark"] .jk-val-aspects,
+[data-theme="dark"] .jk-val-aspects,
+body.dark-theme .jk-val-aspects,
+.dark .jk-val-aspects {
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .jk-kn-retro-badge,
+[data-theme="dark"] .jk-kn-retro-badge,
+body.dark-theme .jk-kn-retro-badge,
+.dark .jk-kn-retro-badge,
+html[data-theme="dark"] .jk-kn-pair-chip,
+[data-theme="dark"] .jk-kn-pair-chip,
+body.dark-theme .jk-kn-pair-chip,
+.dark .jk-kn-pair-chip,
+html[data-theme="dark"] .jk-kn-planet-chip.is-jama,
+[data-theme="dark"] .jk-kn-planet-chip.is-jama,
+body.dark-theme .jk-kn-planet-chip.is-jama,
+.dark .jk-kn-planet-chip.is-jama {
+  background: #2b1a10;
+  border-color: #7c2d12;
+  color: #fdba74;
+}
+
+html[data-theme="dark"] .jk-kn-planet-chip.is-gochara,
+[data-theme="dark"] .jk-kn-planet-chip.is-gochara,
+body.dark-theme .jk-kn-planet-chip.is-gochara,
+.dark .jk-kn-planet-chip.is-gochara {
+  background: #1e1b4b;
+  border-color: #3730a3;
+  color: #c7d2fe;
 }
 
 /* --------------------------------------------------------------------------
@@ -3868,101 +4227,265 @@ body.dark-theme .jk-field-group label,
 }
 
 /* --------------------------------------------------------------------------
-   Special Notes Box (★ சிறப்புக் குறிப்புகள்)
-   Matches exact reference screenshot: warm cream bg, orange left bar, purple/green notes
+   Special Notes Separate Tile Card Section (★ சிறப்புக் குறிப்புகள்)
    -------------------------------------------------------------------------- */
-.jk-special-notes-box {
-  margin-top: 1.25rem;
-  background-color: #fffbf2;
-  border: 1px solid #fed7aa;
-  border-left: 4.5px solid #ea580c;
-  border-radius: 4px;
-  padding: 0.85rem 1.25rem;
-  box-shadow: 0 1px 3px rgba(234, 88, 12, 0.05);
+.jk-special-notes-card {
+  background: #fffdf9;
+  border: 1.5px solid #fed7aa;
+  border-radius: 14px;
+  padding: 1.2rem 1.35rem;
+  margin: 1.75rem 0;
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
 }
 
-.jk-special-notes-title {
-  color: #ea580c;
-  font-weight: 700;
-  font-size: 0.98rem;
-  margin-bottom: 0.55rem;
+.jk-special-notes-header {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  letter-spacing: 0.01em;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #ffedd5;
 }
 
 .jk-special-notes-star {
   color: #ea580c;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
-.jk-special-notes-list {
+.jk-special-notes-title {
+  color: #c2410c;
+  font-weight: 800;
+  font-size: 1.12rem;
+  margin: 0 !important;
+  letter-spacing: -0.01em;
+}
+
+.jk-sn-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+}
+
+.jk-sn-tile {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jk-sn-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.jk-sn-tile.is-parivartana {
+  border-top: 3.5px solid #9333ea;
+}
+
+.jk-sn-tile.is-exalted {
+  border-top: 3.5px solid #16a34a;
+}
+
+.jk-sn-tile.is-debilitated {
+  border-top: 3.5px solid #dc2626;
+}
+
+.jk-sn-tile-head {
+  display: flex;
+  align-items: center;
   gap: 0.45rem;
 }
 
-.jk-note-item {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.45;
+.jk-sn-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
-.jk-note-bullet {
-  font-size: 1.1rem;
-  line-height: 1;
-}
-
-.jk-note-icon {
-  font-size: 1.05rem;
-  line-height: 1;
-  font-weight: 700;
-}
-
-/* Purple Parivartana row */
-.jk-note-parivartana {
+.jk-sn-tile.is-parivartana .jk-sn-tile-icon {
+  background: #f3e8ff;
   color: #7e22ce;
+  border: 1px solid #e9d5ff;
 }
 
-/* Green Exalted Jama planets row */
-.jk-note-exalted {
+.jk-sn-tile.is-exalted .jk-sn-tile-icon {
+  background: #dcfce7;
   color: #15803d;
+  border: 1px solid #bbf7d0;
 }
 
-/* Red Debilitated Jama planets row */
-.jk-note-debilitated {
+.jk-sn-tile.is-debilitated .jk-sn-tile-icon {
+  background: #fee2e2;
   color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.jk-sn-tile-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.jk-sn-tile.is-parivartana .jk-sn-tile-label {
+  color: #6b21a8;
+}
+
+.jk-sn-tile.is-exalted .jk-sn-tile-label {
+  color: #166534;
+}
+
+.jk-sn-tile.is-debilitated .jk-sn-tile-label {
+  color: #991b1b;
+}
+
+.jk-sn-tile-val {
+  font-size: 0.98rem;
+  font-weight: 800;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.jk-sn-tile.is-parivartana .jk-sn-tile-val {
+  background: #faf5ff;
+  color: #7e22ce;
+  border: 1px solid #f3e8ff;
+}
+
+.jk-sn-tile.is-exalted .jk-sn-tile-val {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #dcfce7;
+}
+
+.jk-sn-tile.is-debilitated .jk-sn-tile-val {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fee2e2;
 }
 
 /* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .jk-special-notes-box {
-    background-color: #27170c;
-    border-color: #7c2d12;
-    border-left-color: #f97316;
-  }
+html[data-theme="dark"] .jk-special-notes-card,
+[data-theme="dark"] .jk-special-notes-card,
+body.dark-theme .jk-special-notes-card,
+.dark .jk-special-notes-card {
+  background: #1c1917;
+  border-color: #7c2d12;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
 
-  .jk-special-notes-title,
-  .jk-special-notes-star {
-    color: #fb923c;
-  }
+html[data-theme="dark"] .jk-special-notes-header,
+[data-theme="dark"] .jk-special-notes-header,
+body.dark-theme .jk-special-notes-header,
+.dark .jk-special-notes-header {
+  border-bottom-color: #44403c;
+}
 
-  .jk-note-parivartana {
-    color: #c084fc;
-  }
+html[data-theme="dark"] .jk-special-notes-title,
+[data-theme="dark"] .jk-special-notes-title,
+body.dark-theme .jk-special-notes-title,
+.dark .jk-special-notes-title,
+html[data-theme="dark"] .jk-special-notes-star,
+[data-theme="dark"] .jk-special-notes-star,
+body.dark-theme .jk-special-notes-star,
+.dark .jk-special-notes-star {
+  color: #fb923c;
+}
 
-  .jk-note-exalted {
-    color: #4ade80;
-  }
+html[data-theme="dark"] .jk-sn-tile,
+[data-theme="dark"] .jk-sn-tile,
+body.dark-theme .jk-sn-tile,
+.dark .jk-sn-tile {
+  background: #231f1c;
+  border-color: #3f3832;
+}
 
-  .jk-note-debilitated {
-    color: #f87171;
-  }
+html[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-icon,
+[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-icon,
+body.dark-theme .jk-sn-tile.is-parivartana .jk-sn-tile-icon,
+.dark .jk-sn-tile.is-parivartana .jk-sn-tile-icon {
+  background: #3b0764;
+  color: #e9d5ff;
+  border-color: #6b21a8;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-icon,
+[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-icon,
+body.dark-theme .jk-sn-tile.is-exalted .jk-sn-tile-icon,
+.dark .jk-sn-tile.is-exalted .jk-sn-tile-icon {
+  background: #052e16;
+  color: #bbf7d0;
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-icon,
+[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-icon,
+body.dark-theme .jk-sn-tile.is-debilitated .jk-sn-tile-icon,
+.dark .jk-sn-tile.is-debilitated .jk-sn-tile-icon {
+  background: #450a0a;
+  color: #fecaca;
+  border-color: #991b1b;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-label,
+[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-label,
+body.dark-theme .jk-sn-tile.is-parivartana .jk-sn-tile-label,
+.dark .jk-sn-tile.is-parivartana .jk-sn-tile-label {
+  color: #d8b4fe;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-label,
+[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-label,
+body.dark-theme .jk-sn-tile.is-exalted .jk-sn-tile-label,
+.dark .jk-sn-tile.is-exalted .jk-sn-tile-label {
+  color: #86efac;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-label,
+[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-label,
+body.dark-theme .jk-sn-tile.is-debilitated .jk-sn-tile-label,
+.dark .jk-sn-tile.is-debilitated .jk-sn-tile-label {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-val,
+[data-theme="dark"] .jk-sn-tile.is-parivartana .jk-sn-tile-val,
+body.dark-theme .jk-sn-tile.is-parivartana .jk-sn-tile-val,
+.dark .jk-sn-tile.is-parivartana .jk-sn-tile-val {
+  background: #27153b;
+  color: #e9d5ff;
+  border-color: #4c1d95;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-val,
+[data-theme="dark"] .jk-sn-tile.is-exalted .jk-sn-tile-val,
+body.dark-theme .jk-sn-tile.is-exalted .jk-sn-tile-val,
+.dark .jk-sn-tile.is-exalted .jk-sn-tile-val {
+  background: #0b2617;
+  color: #86efac;
+  border-color: #14532d;
+}
+
+html[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-val,
+[data-theme="dark"] .jk-sn-tile.is-debilitated .jk-sn-tile-val,
+body.dark-theme .jk-sn-tile.is-debilitated .jk-sn-tile-val,
+.dark .jk-sn-tile.is-debilitated .jk-sn-tile-val {
+  background: #2c0f0f;
+  color: #fca5a5;
+  border-color: #7f1d1d;
 }
 
 /* --------------------------------------------------------------------------

@@ -1,100 +1,17 @@
 import React, { useMemo } from 'react';
 import { JAMAKKOL_RASIS } from '../../../utils/jamakkol.utils';
-
-// Classical Tamil Nakshatra names matching reference screenshots
-const NAKSHATRAS_TAMIL = [
-  'அஸ்வினி',       // 0
-  'பரணி',          // 1
-  'கார்த்திகை',    // 2
-  'ரோகிணி',        // 3
-  'மிருகசீரிடம்',  // 4
-  'திருவாதிரை',    // 5
-  'புனர்பூசம்',    // 6
-  'பூசம்',          // 7
-  'ஆயில்யம்',       // 8
-  'மகம்',           // 9
-  'பூரம்',          // 10
-  'உத்திரம்',       // 11
-  'அஸ்தம்',         // 12 (Matches screenshot: அஸ்தம்)
-  'சித்திரை',      // 13
-  'சுவாதி',         // 14
-  'விசாகம்',        // 15
-  'அனுஷம்',        // 16
-  'கேட்டை',        // 17
-  'மூலம்',          // 18
-  'பூராடம்',        // 19
-  'உத்திராடம்',     // 20
-  'திருவோணம்',      // 21
-  'அவிட்டம்',       // 22
-  'சதயம்',          // 23
-  'பூரட்டாதி',      // 24
-  'உத்திரட்டாதி',   // 25
-  'ரேவதி'           // 26
-];
-
-const NAKSHATRAS_EN = [
-  'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra',
-  'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni',
-  'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-  'Moola', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha',
-  'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
-];
-
-// Anti-clockwise order of the 8 outer boxes starting from Pisces (top-left)
-const JAMA_OUTER_BOX_KEYS = [
-  'topLeft',      // Pisces
-  'leftCenter',   // Capricorn
-  'bottomLeft',   // Sagittarius
-  'bottomCenter', // Libra
-  'bottomRight',  // Virgo
-  'rightCenter',  // Cancer
-  'topRight',     // Gemini
-  'topCenter'     // Aries
-];
-
-// Standard Gochara planet order
-const GOCHARA_KEYS_ORDER = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
-
-const GOCHARA_DISPLAY_NAMES = {
-  sun: { en: 'Sun', ta: 'சூரியன்' },
-  moon: { en: 'Moon', ta: 'சந்திரன்' },
-  mars: { en: 'Mars', ta: 'செவ்வாய்' },
-  mercury: { en: 'Mercury', ta: 'புதன்' },
-  jupiter: { en: 'Jupiter', ta: 'குரு' },
-  venus: { en: 'Venus', ta: 'சுக்கிரன்' },
-  saturn: { en: 'Saturn', ta: 'சனி' },
-  rahu: { en: 'Rahu', ta: 'ராகு' },
-  ketu: { en: 'Ketu', ta: 'கேது' }
-};
-
-const JAMA_DISPLAY_NAMES = {
-  jupiter: { en: 'Jupiter', ta: 'குரு' },
-  mercury: { en: 'Mercury', ta: 'புதன்' },
-  venus: { en: 'Venus', ta: 'சுக்கிரன்' },
-  saturn: { en: 'Saturn', ta: 'சனி' },
-  moon: { en: 'Moon', ta: 'சந்திரன்' },
-  snake: { en: 'Snake', ta: 'பாம்பு' },
-  rahu: { en: 'Snake', ta: 'பாம்பு' },
-  sun: { en: 'Sun', ta: 'சூரியன்' },
-  mars: { en: 'Mars', ta: 'செவ்வாய்' }
-};
-
-// Helper: Normalize key
-function normalizeKey(str) {
-  if (!str) return '';
-  const clean = String(str).replace(/[^a-zA-Z]/g, '').toLowerCase();
-  if (clean.includes('sun')) return 'sun';
-  if (clean.includes('moon')) return 'moon';
-  if (clean.includes('mars')) return 'mars';
-  if (clean.includes('mercury')) return 'mercury';
-  if (clean.includes('jupiter')) return 'jupiter';
-  if (clean.includes('venus')) return 'venus';
-  if (clean.includes('saturn')) return 'saturn';
-  if (clean.includes('rahu')) return 'rahu';
-  if (clean.includes('ketu')) return 'ketu';
-  if (clean.includes('snake')) return 'snake';
-  return clean;
-}
+import {
+  NAKSHATRAS_TAMIL,
+  NAKSHATRAS_EN,
+  JAMA_OUTER_BOX_KEYS,
+  GOCHARA_KEYS_ORDER,
+  GOCHARA_DISPLAY_NAMES,
+  JAMA_DISPLAY_NAMES,
+  EXALTATIONS,
+  DEBILITATIONS,
+  OWN_SIGNS,
+  normalizePlanetKey as normalizeKey
+} from '../constants/jamakol.constants';
 
 // Calculate Nakshatra and Pada from total longitude (0 - 360)
 function calculateStarPada(totalLong, lang = 'ta') {
@@ -116,45 +33,6 @@ function formatDegMin(deg) {
   const m = Math.floor((norm - d) * 60);
   return `${d}° ${String(m).padStart(2, '0')}'`;
 }
-
-// Classical Exaltation Signs (உச்ச ராசிகள்)
-const EXALTATIONS = {
-  sun: 0,     // Aries
-  moon: 1,    // Taurus
-  mars: 9,    // Capricorn
-  mercury: 5, // Virgo
-  jupiter: 3, // Cancer
-  venus: 11,  // Pisces
-  saturn: 6,  // Libra
-  rahu: 1,    // Taurus
-  ketu: 7,    // Scorpio
-  snake: 1
-};
-
-// Classical Debilitation Signs (நீச ராசிகள்)
-const DEBILITATIONS = {
-  sun: 6,     // Libra
-  moon: 7,    // Scorpio
-  mars: 3,    // Cancer
-  mercury: 11,// Pisces
-  jupiter: 9, // Capricorn
-  venus: 5,   // Virgo
-  saturn: 0,  // Aries
-  rahu: 7,    // Scorpio
-  ketu: 1,    // Taurus
-  snake: 7
-};
-
-// Classical Own Signs (ஆட்சி ராசிகள்)
-const OWN_SIGNS = {
-  sun: [4],
-  moon: [3],
-  mars: [0, 7],
-  mercury: [2, 5],
-  jupiter: [8, 11],
-  venus: [1, 6],
-  saturn: [9, 10]
-};
 
 // Calculate Dignity (நிலைகள்: ஆட்சி, உச்சம், நீசம்)
 function calculateDignity(planetRaw, signIndex, lang = 'ta') {

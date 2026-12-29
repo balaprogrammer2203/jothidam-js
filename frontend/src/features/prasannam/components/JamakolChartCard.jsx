@@ -24,6 +24,10 @@ import {
   enrichPlanetAstrology
 } from '../../../utils/kadikaraPrasannam';
 import { calculate12RasiRays } from './Jamakol12RasiRaysChart';
+import {
+  CHART_TOOLTIP_LABELS as TOOLTIP_LABELS,
+  getRetroSymbol
+} from '../constants/jamakol.constants';
 
 /**
  * Tooltip positioning helper based on South Indian 4x4 chart cell layout
@@ -99,95 +103,6 @@ function getRasiDegreeNumeric(item) {
   const s = parseInt(match[3] || '0', 10) || 0;
   return d + (m / 60.0) + (s / 3600.0);
 }
-
-const TOOLTIP_LABELS = {
-  ta: {
-    rasi: 'ராசி:',
-    rasiLord: 'ராசி அதிபதி:',
-    nakshatra: 'நட்சத்திரம்:',
-    nakshatraLord: 'நட்சத்திர அதிபதி:',
-    pada: 'நட்சத்திர பாதம்:',
-    padaLord: 'நட்சத்திர பாத அதிபதி:',
-    retrograde: 'வக்ரம்',
-    starsAndPadas: 'நட்சத்திரங்கள் & பாதங்கள்:',
-    padaLords: 'பாத அதிபதிகள்:',
-    lord: 'அதிபதி'
-  },
-  en: {
-    rasi: 'Rasi:',
-    rasiLord: 'Rasi Lord:',
-    nakshatra: 'Nakshatra:',
-    nakshatraLord: 'Nakshatra Lord:',
-    pada: 'Pada:',
-    padaLord: 'Pada Lord:',
-    retrograde: 'Retrograde',
-    starsAndPadas: 'Constituent Stars & Padas:',
-    padaLords: 'Pada Lords:',
-    lord: 'Lord'
-  },
-  hi: {
-    rasi: 'राशि:',
-    rasiLord: 'राशि स्वामी:',
-    nakshatra: 'नक्षत्र:',
-    nakshatraLord: 'नक्षत्र स्वामी:',
-    pada: 'चरण / पद:',
-    padaLord: 'पद स्वामी:',
-    retrograde: 'वक्री',
-    starsAndPadas: 'नक्षत्र और पद:',
-    padaLords: 'पद स्वामी:',
-    lord: 'स्वामी'
-  },
-  te: {
-    rasi: 'రాశి:',
-    rasiLord: 'రాశి అధిపతి:',
-    nakshatra: 'నక్షత్రం:',
-    nakshatraLord: 'నక్షత్ర అధిపతి:',
-    pada: 'పాదం:',
-    padaLord: 'పాద అధిపతి:',
-    retrograde: 'వక్ర',
-    starsAndPadas: 'నక్షత్రాలు మరియు పాదాలు:',
-    padaLords: 'పాద అధిపతులు:',
-    lord: 'అధిపతి'
-  },
-  kn: {
-    rasi: 'ರಾಶಿ:',
-    rasiLord: 'ರಾಶಿ ಅಧಿಪತಿ:',
-    nakshatra: 'ನಕ್ಷತ್ರ:',
-    nakshatraLord: 'ನಕ್ಷತ್ರ ಅಧಿಪತಿ:',
-    pada: 'ಪಾದ:',
-    padaLord: 'ಪಾದ ಅಧಿಪತಿ:',
-    retrograde: 'ವಕ್ರ',
-    starsAndPadas: 'ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಪಾದಗಳು:',
-    padaLords: 'ಪಾದ ಅಧಿಪತಿಗಳು:',
-    lord: 'ಅಧಿಪತಿ'
-  },
-  ml: {
-    rasi: 'രാശി:',
-    rasiLord: 'രാശി അധിപൻ:',
-    nakshatra: 'നക്ഷത്രം:',
-    nakshatraLord: 'നക്ഷത്ര അധിപൻ:',
-    pada: 'പാദം:',
-    padaLord: 'പാദ അധിപൻ:',
-    retrograde: 'വക്രം',
-    starsAndPadas: 'നക്ഷത്രങ്ങളും പാദങ്ങളും:',
-    padaLords: 'പാദ അധിപന്മാർ:',
-    lord: 'അധിപൻ'
-  }
-};
-
-const RETROGRADE_SYMBOLS = {
-  ta: '(வ)',
-  hi: '(व)',
-  te: '(వ)',
-  kn: '(ವ)',
-  ml: '(വ)',
-  en: '(R)'
-};
-
-const getRetroSymbol = (lang) => {
-  const safe = (lang || 'ta').split('-')[0].toLowerCase();
-  return RETROGRADE_SYMBOLS[safe] || '(வ)';
-};
 
 /**
  * JamakolChartCard

@@ -1,123 +1,31 @@
 import React, { useState, useMemo } from 'react';
 import { JAMAKKOL_RASIS } from '../../../utils/jamakkol.utils';
+import {
+  RASI_CLASSICAL_RAYS,
+  PLANET_BASE_RAYS_TABLE,
+  EXALTATION_SIGNS_MAP,
+  DEBILITATION_SIGNS_MAP,
+  OWN_HOUSE_SIGNS_MAP,
+  PLANETARY_ASPECT_OFFSETS_MAP,
+  PLANET_DISPLAY_NAMES_6LANG,
+  JAMA_PREFIXES,
+  DIGNITY_SHORT_LABELS,
+  RASI_RAYS_12_UI_TEXT as UI_TEXT,
+  normalizePlanetKey as normalizeStandardPlanetKey
+} from '../constants/jamakol.constants';
 
-// Classical Base Rasi Rays (12 signs: Aries=0 to Pisces=11)
-export const RASI_CLASSICAL_RAYS = [7, 8, 5, 3, 7, 11, 2, 4, 6, 8, 8, 27];
-
-// Classical Base Planet Rays (Updated to exact user specification)
-// Sun=5, Moon=21, Mars=8, Mercury=16, Jupiter=10, Venus=20, Saturn=4, Rahu=4, Ketu=4
-export const PLANET_BASE_RAYS_TABLE = {
-  sun: 5,
-  moon: 21,
-  mars: 8,
-  mercury: 16,
-  jupiter: 10,
-  venus: 20,
-  saturn: 4,
-  rahu: 4,
-  ketu: 4,
-  snake: 4
+export {
+  RASI_CLASSICAL_RAYS,
+  PLANET_BASE_RAYS_TABLE,
+  EXALTATION_SIGNS_MAP,
+  DEBILITATION_SIGNS_MAP,
+  OWN_HOUSE_SIGNS_MAP,
+  PLANETARY_ASPECT_OFFSETS_MAP,
+  PLANET_DISPLAY_NAMES_6LANG,
+  JAMA_PREFIXES,
+  DIGNITY_SHORT_LABELS,
+  normalizeStandardPlanetKey
 };
-
-// Classical Exaltation Signs (உச்ச ராசிகள்)
-export const EXALTATION_SIGNS_MAP = {
-  sun: 0,      // Aries
-  moon: 1,     // Taurus
-  mars: 9,     // Capricorn
-  mercury: 5,  // Virgo
-  jupiter: 3,  // Cancer
-  venus: 11,   // Pisces
-  saturn: 6,   // Libra
-  rahu: 1,     // Taurus
-  ketu: 7,     // Scorpio
-  snake: 1
-};
-
-// Classical Debilitation Signs (நீச ராசிகள்)
-export const DEBILITATION_SIGNS_MAP = {
-  sun: 6,      // Libra
-  moon: 7,     // Scorpio
-  mars: 3,     // Cancer
-  mercury: 11, // Pisces
-  jupiter: 9,  // Capricorn
-  venus: 5,    // Virgo
-  saturn: 0,   // Aries
-  rahu: 7,     // Scorpio
-  ketu: 1,     // Taurus
-  snake: 7
-};
-
-// Classical Own Signs (ஆட்சி ராசிகள்)
-export const OWN_HOUSE_SIGNS_MAP = {
-  sun: [4],       // Leo
-  moon: [3],      // Cancer
-  mars: [0, 7],   // Aries, Scorpio
-  mercury: [2, 5],// Gemini, Virgo
-  jupiter: [8, 11],// Sagittarius, Pisces
-  venus: [1, 6],  // Taurus, Libra
-  saturn: [9, 10] // Capricorn, Aquarius
-};
-
-// Classical Special & General Aspect Offsets (பார்வை இடைவெளிகள்)
-export const PLANETARY_ASPECT_OFFSETS_MAP = {
-  sun: [6],
-  moon: [6],
-  mars: [3, 6, 7],      // 4th, 7th, 8th
-  mercury: [6],
-  jupiter: [4, 6, 8],    // 5th, 7th, 9th
-  venus: [6],
-  saturn: [2, 6, 9],     // 3rd, 7th, 10th
-  rahu: [4, 6, 8],       // 5th, 7th, 9th
-  ketu: [4, 6, 8],       // 5th, 7th, 9th
-  snake: [4, 6, 8]       // 5th, 7th, 9th
-};
-
-export const PLANET_DISPLAY_NAMES_6LANG = {
-  sun: { ta: 'சூரியன்', en: 'Sun', hi: 'सूर्य', te: 'సూర్యుడు', kn: 'ಸೂರ್ಯ', ml: 'സൂര്യൻ', shortTa: 'சூரி', shortEn: 'Su' },
-  moon: { ta: 'சந்திரன்', en: 'Moon', hi: 'चंद्र', te: 'చంద్రుడు', kn: 'ಚಂದ್ರ', ml: 'ചന്ദ്രൻ', shortTa: 'சந்', shortEn: 'Mo' },
-  mars: { ta: 'செவ்வாய்', en: 'Mars', hi: 'मंगल', te: 'కుజుడు', kn: 'ಮಂಗಳ', ml: 'ചൊവ്വ', shortTa: 'செவ்', shortEn: 'Ma' },
-  mercury: { ta: 'புதன்', en: 'Mercury', hi: 'बुध', te: 'బుధుడు', kn: 'ಬುಧ', ml: 'ಬುಧൻ', shortTa: 'புத', shortEn: 'Me' },
-  jupiter: { ta: 'குரு', en: 'Jupiter', hi: 'गुरु', te: 'గురువు', kn: 'ಗುರು', ml: 'വ്യാഴം', shortTa: 'குரு', shortEn: 'Ju' },
-  venus: { ta: 'சுக்கிரன்', en: 'Venus', hi: 'शुक्र', te: 'శుక్రుడు', kn: 'ಶುಕ್ರ', ml: 'ശുക്രൻ', shortTa: 'சுக்', shortEn: 'Ve' },
-  saturn: { ta: 'சனி', en: 'Saturn', hi: 'शनि', te: 'శని', kn: 'ಶನಿ', ml: 'ശനി', shortTa: 'சனி', shortEn: 'Sa' },
-  rahu: { ta: 'பாம்பு (ராகு)', en: 'Rahu', hi: 'राहु', te: 'రాహు', kn: 'ರಾಹು', ml: 'രാഹു', shortTa: 'பாம்பு', shortEn: 'Ra' },
-  ketu: { ta: 'கேது', en: 'Ketu', hi: 'केतु', te: 'కేతువు', kn: 'ಕೇತು', ml: 'കേതു', shortTa: 'கேது', shortEn: 'Ke' },
-  snake: { ta: 'பாம்பு (ராகு)', en: 'Rahu (Snake)', hi: 'राहु', te: 'రాహు', kn: 'ರಾಹು', ml: 'രാഹു', shortTa: 'பாம்பு', shortEn: 'Sn' }
-};
-
-export const JAMA_PREFIXES = {
-  ta: 'ஜா.',
-  en: 'Ja.',
-  hi: 'जा.',
-  te: 'జా.',
-  kn: 'ಜಾ.',
-  ml: 'ജാ.'
-};
-
-export const DIGNITY_SHORT_LABELS = {
-  ta: { ucham: '(உச்ச)', atchi: '(ஆட்சி)', neecham: '(நீச)' },
-  en: { ucham: '(Ex)', atchi: '(Own)', neecham: '(Deb)' },
-  hi: { ucham: '(उच्च)', atchi: '(स्व)', neecham: '(नीच)' },
-  te: { ucham: '(ఉచ్ఛ)', atchi: '(స్వ)', neecham: '(నీచ)' },
-  kn: { ucham: '(ಉಚ್ಚ)', atchi: '(ಸ್ವ)', neecham: '(ನೀಚ)' },
-  ml: { ucham: '(ഉച്ച)', atchi: '(സ്വ)', neecham: '(നീച)' }
-};
-
-export function normalizeStandardPlanetKey(nameOrKey) {
-  if (!nameOrKey) return '';
-  const clean = String(nameOrKey).replace(/[^a-zA-Z]/g, '').toLowerCase();
-  if (clean.includes('sun')) return 'sun';
-  if (clean.includes('moon')) return 'moon';
-  if (clean.includes('mars')) return 'mars';
-  if (clean.includes('mercury')) return 'mercury';
-  if (clean.includes('jupiter')) return 'jupiter';
-  if (clean.includes('venus')) return 'venus';
-  if (clean.includes('saturn')) return 'saturn';
-  if (clean.includes('rahu')) return 'rahu';
-  if (clean.includes('ketu')) return 'ketu';
-  if (clean.includes('snake')) return 'snake';
-  return clean;
-}
 
 /**
  * Calculate standing ray for a planet based on classical dignity:
@@ -319,213 +227,6 @@ export function calculate12RasiRays(chartData, includeJama = true, lang = 'ta') 
 
   return result;
 }
-
-const UI_TEXT = {
-  ta: {
-    cardTitle: 'ராசி வாரியான கணக்கிடப்பட்ட கதிர் சக்கரம்',
-    cardBadge: '12 கட்ட கதிர் சக்கரம்',
-    formulaShort: 'மொத்த கதிர் = ராசி கதிர் + நின்றவை + பார்வை',
-    rule1: 'உச்சம் × 3',
-    rule2: 'ஆட்சி × 2',
-    rule3: 'நீசம் × 0',
-    rule4: 'பார்வை ÷ 2',
-    toggleTransit: 'கோச்சாரம்',
-    toggleAll: 'அனைத்து (ஜாமம் உட்பட)',
-    total12Signs: 'மொத்த கதிர்கள்',
-    raysUnit: 'கதிர்',
-    viewTableBtn: 'விரிவான அட்டவணை',
-    hideTableBtn: 'அட்டவணையை மறை',
-    centerTitle: 'கதிர் சக்கர விவரம்',
-    centerFormulaRasi: 'ராசி கதிர்',
-    centerFormulaStanding: 'நின்றவை',
-    centerFormulaAspect: 'பார்வை',
-    baseRasiRayTitle: 'ராசி அடிப்படை கதிர்',
-    aspectLabel: 'பார்வை',
-    jamaPlanetLabel: '(ஜாம கிரகம்)',
-    transitPlanetLabel: '(கோச்சாரம்)',
-    udhayamBadge: 'உதயம்',
-    aarudamBadge: 'ஆரூடம்',
-    kavippuBadge: 'கவிப்பு',
-    lblRasi: 'ராசி',
-    lblStanding: 'நின்றவை',
-    lblAspect: 'பார்வை',
-    colRasi: 'ராசி',
-    colBase: 'ராசி',
-    colStanding: 'நின்ற கிரகம் (கதிர்)',
-    colAspect: 'பார்வை கிரகம் (÷2)',
-    colTotal: 'மொத்தம்'
-  },
-  en: {
-    cardTitle: '12-Box Calculated Rasi Rays Chart',
-    cardBadge: '12-Box Rays Chart',
-    formulaShort: 'Total Rays = Rasi Ray + Standing + Aspect',
-    rule1: 'Exalted × 3',
-    rule2: 'Own × 2',
-    rule3: 'Debilitated × 0',
-    rule4: 'Aspect ÷ 2',
-    toggleTransit: 'Transit',
-    toggleAll: 'All (Incl. Jama)',
-    total12Signs: 'Total Rays',
-    raysUnit: 'Rays',
-    viewTableBtn: 'Detailed Table',
-    hideTableBtn: 'Hide Table',
-    centerTitle: 'Rays Chakra Summary',
-    centerFormulaRasi: 'Rasi Ray',
-    centerFormulaStanding: 'Standing',
-    centerFormulaAspect: 'Aspect',
-    baseRasiRayTitle: 'Base Rasi Ray',
-    aspectLabel: 'Aspect',
-    jamaPlanetLabel: '(Jama Planet)',
-    transitPlanetLabel: '(Transit)',
-    udhayamBadge: 'Udhayam',
-    aarudamBadge: 'Aarudam',
-    kavippuBadge: 'Kavippu',
-    lblRasi: 'Rasi',
-    lblStanding: 'Standing',
-    lblAspect: 'Aspect',
-    colRasi: 'Sign',
-    colBase: 'Sign',
-    colStanding: 'Standing Planets (Ray)',
-    colAspect: 'Aspecting Planets (÷2)',
-    colTotal: 'Total'
-  },
-  hi: {
-    cardTitle: '12 राशि गणना किरण चक्र',
-    cardBadge: '12 भाव किरण चक्र',
-    formulaShort: 'कुल किरण = राशि + स्थित + दृष्टि',
-    rule1: 'उच्च × 3',
-    rule2: 'स्वक्षेत्र × 2',
-    rule3: 'नीच × 0',
-    rule4: 'दृष्टि ÷ 2',
-    toggleTransit: 'गोचर',
-    toggleAll: 'सभी',
-    total12Signs: 'कुल किरणें',
-    raysUnit: 'किरण',
-    viewTableBtn: 'विस्तृत तालिका',
-    hideTableBtn: 'छिपाएं',
-    centerTitle: 'किरण चक्र सारांश',
-    centerFormulaRasi: 'राशि किरण',
-    centerFormulaStanding: 'स्थित',
-    centerFormulaAspect: 'दृष्टि',
-    baseRasiRayTitle: 'राशि मूल किरण',
-    aspectLabel: 'दृष्टि',
-    jamaPlanetLabel: '(जाम ग्रह)',
-    transitPlanetLabel: '(गोचर)',
-    udhayamBadge: 'उदय',
-    aarudamBadge: 'आरूढ़',
-    kavippuBadge: 'कविप्पु',
-    lblRasi: 'राशि',
-    lblStanding: 'स्थित',
-    lblAspect: 'दृष्टि',
-    colRasi: 'राशि',
-    colBase: 'मूल',
-    colStanding: 'स्थित ग्रह',
-    colAspect: 'दृष्टि ग्रह',
-    colTotal: 'कुल'
-  },
-  te: {
-    cardTitle: '12 రాశుల గణిత కిరణ చక్రం',
-    cardBadge: '12 గడుల కిరణ చక్రం',
-    formulaShort: 'మొత్తం = రాశి + స్థితి + దృష్టి',
-    rule1: 'ఉచ్ఛ × 3',
-    rule2: 'స్వక్షేత్రం × 2',
-    rule3: 'నీచ × 0',
-    rule4: 'దృష్టి ÷ 2',
-    toggleTransit: 'గోచారం',
-    toggleAll: 'అన్ని',
-    total12Signs: 'మొత్తం కిరణాలు',
-    raysUnit: 'కిరణాలు',
-    viewTableBtn: 'వివరణ పట్టిక',
-    hideTableBtn: 'దాచు',
-    centerTitle: 'కిరణ చక్ర సారాంశం',
-    centerFormulaRasi: 'రాశి కిరణం',
-    centerFormulaStanding: 'స్థితి',
-    centerFormulaAspect: 'దృష్టి',
-    baseRasiRayTitle: 'రాశి మూల కిరణం',
-    aspectLabel: 'దృష్టి',
-    jamaPlanetLabel: '(జామ గ్రహం)',
-    transitPlanetLabel: '(గోచారం)',
-    udhayamBadge: 'ఉదయం',
-    aarudamBadge: 'ఆరూఢం',
-    kavippuBadge: 'కవిప్పు',
-    lblRasi: 'రాశి',
-    lblStanding: 'స్థితి',
-    lblAspect: 'దృష్టి',
-    colRasi: 'రాశి',
-    colBase: 'రాశి',
-    colStanding: 'స్థితి గ్రహాలు',
-    colAspect: 'దృష్టి గ్రహాలు',
-    colTotal: 'మొత్తం'
-  },
-  kn: {
-    cardTitle: '12 ರಾಶಿಗಳ ಗಣಿತ ಕಿರಣ ಚಕ್ರ',
-    cardBadge: '12 ಮನೆಗಳ ಕಿರಣ ಚಕ್ರ',
-    formulaShort: 'ಒಟ್ಟು = ರಾಶಿ + ಸ್ಥಿತ + ದೃಷ್ಟಿ',
-    rule1: 'ಉಚ್ಚ × 3',
-    rule2: 'ಸ್ವಕ್ಷೇತ್ರ × 2',
-    rule3: 'ನೀಚ × 0',
-    rule4: 'ದೃಷ್ಟಿ ÷ 2',
-    toggleTransit: 'ಗೋಚಾರ',
-    toggleAll: 'ಎಲ್ಲವೂ',
-    total12Signs: 'ಒಟ್ಟು ಕಿರಣಗಳು',
-    raysUnit: 'ಕಿರಣ',
-    viewTableBtn: 'ವಿವರಣಾ ಪಟ್ಟಿ',
-    hideTableBtn: 'ಮರೆಮಾಡಿ',
-    centerTitle: 'ಕಿರಣ ಚಕ್ರ ಸಾರಾಂಶ',
-    centerFormulaRasi: 'ರಾಶಿ ಕಿರಣ',
-    centerFormulaStanding: 'ಸ್ಥಿತ',
-    centerFormulaAspect: 'ದೃಷ್ಟಿ',
-    baseRasiRayTitle: 'ರಾಶಿ ಮೂಲ ಕಿರಣ',
-    aspectLabel: 'ದೃಷ್ಟಿ',
-    jamaPlanetLabel: '(ಜಾಮ ಗ್ರಹ)',
-    transitPlanetLabel: '(ಗೋಚಾರ)',
-    udhayamBadge: 'ಉದಯ',
-    aarudamBadge: 'ಆರೂಢ',
-    kavippuBadge: 'ಕವಿಪ್ಪು',
-    lblRasi: 'ರಾಶಿ',
-    lblStanding: 'ಸ್ಥಿತ',
-    lblAspect: 'ದೃಷ್ಟಿ',
-    colRasi: 'ರಾಶಿ',
-    colBase: 'ರಾಶಿ',
-    colStanding: 'ಸ್ಥಿತ ಗ್ರಹ',
-    colAspect: 'ದೃಷ್ಟಿ ಗ್ರಹ',
-    colTotal: 'ಒಟ್ಟು'
-  },
-  ml: {
-    cardTitle: '12 രാശി കണക്കാക്കിയ കിരണ ചക്രം',
-    cardBadge: '12 കള്ളികളുടെ കിരണ ചക്രം',
-    formulaShort: 'ആകെ = രാശി + നിന്നത് + ദൃഷ്ടി',
-    rule1: 'ഉച്ചം × 3',
-    rule2: 'സ്വക്ഷേത്രം × 2',
-    rule3: 'നീചം × 0',
-    rule4: 'ദൃഷ്ടി ÷ 2',
-    toggleTransit: 'ഗോചാരം',
-    toggleAll: 'എല്ലാം',
-    total12Signs: 'ആകെ കിരണങ്ങൾ',
-    raysUnit: 'കിരണം',
-    viewTableBtn: 'വിശദ പട്ടിക',
-    hideTableBtn: 'മറയ്ക്കുക',
-    centerTitle: 'കിരണ ചക്ര സംഗ്രഹം',
-    centerFormulaRasi: 'രാശി കിരണം',
-    centerFormulaStanding: 'നിന്നത്',
-    centerFormulaAspect: 'ദൃഷ്ടി',
-    baseRasiRayTitle: 'രാശി അടിസ്ഥാന കിരണം',
-    aspectLabel: 'ദൃഷ്ടി',
-    jamaPlanetLabel: '(ജാമ ഗ്രഹം)',
-    transitPlanetLabel: '(ഗോചാരം)',
-    udhayamBadge: 'ഉദയം',
-    aarudamBadge: 'ആരൂഢം',
-    kavippuBadge: 'കവിപ്പ്',
-    lblRasi: 'രാശി',
-    lblStanding: 'നിന്നത്',
-    lblAspect: 'ദൃഷ്ടി',
-    colRasi: 'രാശി',
-    colBase: 'രാശി',
-    colStanding: 'നിന്ന ഗ്രഹങ്ങൾ',
-    colAspect: 'ദൃഷ്ടി ഗ്രഹങ്ങൾ',
-    colTotal: 'ആകെ'
-  }
-};
 
 /**
  * Jamakol12RasiRaysChart
